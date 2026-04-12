@@ -20,9 +20,7 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
-
   body {
     font-family: 'DM Sans', sans-serif;
     background: var(--dark);
@@ -42,961 +40,530 @@
     justify-content: space-between;
     transition: background 0.4s, backdrop-filter 0.4s;
   }
-
   nav.scrolled {
     background: rgba(13,13,13,0.92);
     backdrop-filter: blur(16px);
     border-bottom: 0.5px solid rgba(201,168,76,0.2);
   }
-
   .nav-logo {
     display: flex;
     align-items: center;
     gap: 10px;
     text-decoration: none;
   }
-
   .logo-icon {
-        width: 86px;
-    height: 38px;
-    /* background: var(--gold); */
-    /* border-radius: 50%; */
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 86px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
     font-family: 'Playfair Display', serif;
-    font-weight: 700;
-    font-size: 16px;
-    color: var(--dark);
-   
+    font-weight: 700; font-size: 16px; color: var(--dark);
   }
-
   .logo-text {
     font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--white);
-    letter-spacing: 0.02em;
+    font-size: 22px; font-weight: 700; color: var(--white); letter-spacing: 0.02em;
   }
-
   .logo-text span { color: var(--gold); }
-
   .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 36px;
-    list-style: none;
+    display: flex; align-items: center; gap: 36px; list-style: none;
   }
-
   .nav-links a {
-    text-decoration: none;
-    color: rgba(232,228,220,0.7);
-    font-size: 14px;
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    transition: color 0.2s;
+    text-decoration: none; color: rgba(232,228,220,0.7);
+    font-size: 14px; font-weight: 400; letter-spacing: 0.06em;
+    text-transform: uppercase; transition: color 0.2s;
   }
-
   .nav-links a:hover { color: var(--gold); }
-
   .nav-cta {
-    background: var(--gold);
-    color: var(--dark) !important;
-    padding: 10px 24px;
-    border-radius: 2px;
-    font-weight: 600 !important;
+    background: var(--gold); color: var(--dark) !important;
+    padding: 10px 24px; border-radius: 2px; font-weight: 600 !important;
     transition: background 0.2s !important;
   }
-
   .nav-cta:hover { background: var(--gold-light) !important; color: var(--dark) !important; }
 
-  /* ─── HERO ─── */
-  #hero {
-    position: relative;
-    height: 100vh;
-    overflow: hidden;
-  }
-
-  .hero-slides {
-    position: absolute;
-    inset: 0;
-  }
-
-  .slide {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    opacity: 0;
-    transition: opacity 1.2s ease-in-out;
-  }
-
-  .slide.active { opacity: 1; }
-
-  .slide::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      135deg,
-      rgba(0,0,0,0.72) 0%,
-      rgba(0,0,0,0.35) 60%,
-      rgba(0,0,0,0.55) 100%
-    );
-  }
-
-  .slide-1 { background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1600&q=80'); }
-  .slide-2 { background-image: url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1600&q=80'); }
-  .slide-3 { background-image: url('https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=1600&q=80'); }
-  .slide-4 { background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600&q=80'); }
-
-  .hero-content {
-    position: relative;
-    z-index: 10;
-    height: 100%;
-    display: flex;
+  /* ─── HAMBURGER ─── */
+  .hamburger {
+    display: none;
     flex-direction: column;
-    justify-content: center;
-    padding: 0 8%;
-    max-width: 800px;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 1001;
   }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--white); border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
 
-  .hero-tag {
-    display: inline-flex;
+  /* ─── MOBILE NAV DRAWER ─── */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 72px; left: 0; right: 0; bottom: 0;
+    background: rgba(13,13,13,0.97);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 24px;
+    justify-content: center;
+    gap: 32px;
     opacity: 0;
-    animation: fadeUp 0.9s 0.4s forwards;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .mobile-nav.open {
+    display: flex;
+    opacity: 1;
+    pointer-events: all;
+  }
+  .mobile-nav a {
+    text-decoration: none; color: var(--white);
+    font-size: 22px; font-weight: 500; letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .mobile-nav a:hover { color: var(--gold); }
+  .mobile-nav .nav-cta {
+    background: var(--gold); color: var(--dark) !important;
+    padding: 14px 36px; border-radius: 2px; font-size: 16px;
   }
 
+  /* ─── HERO ─── */
+  #hero { position: relative; height: 100vh; overflow: hidden; }
+  .hero-slides { position: absolute; inset: 0; }
+  .slide {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 1.2s ease-in-out;
+  }
+  .slide.active { opacity: 1; }
+  .slide::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0.55) 100%);
+  }
+  .slide-1 { background-image: url('./images/3.jpeg'); }
+  .slide-2 { background-image: url('./images/2.jpeg'); }
+  .slide-3 { background-image: url('./images/5.jpeg'); }
+  .slide-4 { background-image: url('./images/4.jpeg'); }
+  .hero-content {
+    position: relative; z-index: 10; height: 100%;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 8%; max-width: 800px;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.9s 0.4s forwards;
+  }
   .hero-tag::before {
-    content: '';
-    display: block;
-    width: 28px;
-    height: 1px;
-    background: var(--gold);
+    content: ''; display: block; width: 28px; height: 1px; background: var(--gold);
   }
-
   .hero-title {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(46px, 7vw, 88px);
-    font-weight: 900;
-    line-height: 1.0;
-    color: var(--white);
-    margin-bottom: 24px;
-    opacity: 0;
-    animation: fadeUp 0.9s 0.6s forwards;
+    font-size: clamp(36px, 7vw, 88px);
+    font-weight: 900; line-height: 1.0; color: var(--white);
+    margin-bottom: 24px; opacity: 0; animation: fadeUp 0.9s 0.6s forwards;
   }
-
-  .hero-title em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
+  .hero-title em { font-style: italic; color: var(--gold); }
   .hero-text-container {
-    position: relative;
-    height: 80px;
-    overflow: hidden;
-    margin-bottom: 40px;
-    opacity: 0;
-    animation: fadeUp 0.9s 0.8s forwards;
+    position: relative; height: 80px; overflow: hidden;
+    margin-bottom: 40px; opacity: 0; animation: fadeUp 0.9s 0.8s forwards;
   }
-
   .hero-changing-text {
-    position: absolute;
-    font-size: 18px;
-    color: rgba(232,228,220,0.8);
-    font-weight: 300;
-    line-height: 1.6;
-    top: 0; left: 0; right: 0;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.8s, transform 0.8s;
+    position: absolute; font-size: 16px; color: rgba(232,228,220,0.8);
+    font-weight: 300; line-height: 1.6; top: 0; left: 0; right: 0;
+    opacity: 0; transform: translateY(20px); transition: opacity 0.8s, transform 0.8s;
   }
-
-  .hero-changing-text.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .hero-changing-text.exit {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-
+  .hero-changing-text.visible { opacity: 1; transform: translateY(0); }
+  .hero-changing-text.exit { opacity: 0; transform: translateY(-20px); }
   .hero-btns {
-    display: flex;
-    gap: 16px;
-    opacity: 0;
-    animation: fadeUp 0.9s 1.0s forwards;
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.9s 1.0s forwards;
   }
-
   .btn-primary {
-    background: var(--gold);
-    color: var(--dark);
-    padding: 16px 36px;
-    border: none;
-    border-radius: 2px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background 0.2s, transform 0.2s;
-    display: inline-block;
+    background: var(--gold); color: var(--dark);
+    padding: 16px 36px; border: none; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; transition: background 0.2s, transform 0.2s; display: inline-block;
   }
-
   .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
-
   .btn-outline {
-    background: transparent;
-    color: var(--white);
-    padding: 16px 36px;
-    border: 1px solid rgba(255,255,255,0.4);
-    border-radius: 2px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    text-decoration: none;
-    transition: border-color 0.2s, background 0.2s;
-    display: inline-block;
+    background: transparent; color: var(--white);
+    padding: 16px 36px; border: 1px solid rgba(255,255,255,0.4); border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; transition: border-color 0.2s, background 0.2s; display: inline-block;
   }
-
   .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
-
   .slide-indicators {
-    position: absolute;
-    bottom: 40px;
-    left: 8%;
-    z-index: 10;
-    display: flex;
-    gap: 10px;
+    position: absolute; bottom: 40px; left: 8%; z-index: 10; display: flex; gap: 10px;
   }
-
   .slide-dot {
-    width: 28px;
-    height: 2px;
-    background: rgba(255,255,255,0.3);
-    cursor: pointer;
-    transition: background 0.3s, width 0.3s;
+    width: 28px; height: 2px; background: rgba(255,255,255,0.3);
+    cursor: pointer; transition: background 0.3s, width 0.3s;
   }
-
-  .slide-dot.active {
-    background: var(--gold);
-    width: 52px;
-  }
+  .slide-dot.active { background: var(--gold); width: 52px; }
 
   /* ─── SECTION COMMON ─── */
-  section { padding: 100px 8%; }
-
+  section { padding: 80px 8%; }
   .section-tag {
-    font-size: 12px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
   }
-
   .section-tag::before {
-    content: '';
-    display: block;
-    width: 24px;
-    height: 1px;
-    background: var(--gold);
+    content: ''; display: block; width: 24px; height: 1px; background: var(--gold);
   }
-
   .section-title {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 4.5vw, 54px);
-    font-weight: 700;
-    color: var(--white);
-    line-height: 1.15;
-    margin-bottom: 20px;
+    font-size: clamp(28px, 4.5vw, 54px);
+    font-weight: 700; color: var(--white); line-height: 1.15; margin-bottom: 20px;
   }
-
   .section-title em { color: var(--gold); font-style: italic; }
-
-  .section-sub {
-    font-size: 16px;
-    color: var(--muted);
-    line-height: 1.8;
-    max-width: 560px;
-  }
+  .section-sub { font-size: 16px; color: var(--muted); line-height: 1.8; max-width: 560px; }
 
   /* ─── WHY US ─── */
-  #why-us { background: var(--dark2); }
-
+  #why-us { background: var(--white); }
+  #why-us .section-title { color: #111; }
+  #why-us .section-sub { color: #555; }
   .why-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-    margin-top: 60px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; margin-top: 60px;
   }
-
   .why-left .section-sub { margin-bottom: 36px; }
-
-  .why-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-
+  .why-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .stat-card {
-    background: var(--dark3);
-    border: 0.5px solid rgba(201,168,76,0.2);
-    border-radius: 4px;
-    padding: 24px;
+    background: var(--dark3); border: 0.5px solid rgba(201,168,76,0.2);
+    border-radius: 4px; padding: 24px;
   }
-
   .stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 40px;
-    font-weight: 700;
-    color: var(--gold);
-    line-height: 1;
-    margin-bottom: 6px;
+    font-family: 'Playfair Display', serif; font-size: 40px;
+    font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 6px;
   }
-
   .stat-label { font-size: 13px; color: var(--muted); letter-spacing: 0.05em; }
-
   .why-features { display: flex; flex-direction: column; gap: 24px; }
-
   .why-feature {
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-    padding: 28px;
-    background: var(--dark3);
-    border: 0.5px solid rgba(255,255,255,0.06);
-    border-radius: 4px;
-    transition: border-color 0.3s, transform 0.3s;
+    display: flex; gap: 20px; align-items: flex-start; padding: 28px;
+    background: var(--dark3); border: 0.5px solid rgba(255,255,255,0.06);
+    border-radius: 4px; transition: border-color 0.3s, transform 0.3s;
   }
-
-  .why-feature:hover {
-    border-color: rgba(201,168,76,0.3);
-    transform: translateX(6px);
-  }
-
+  .why-feature:hover { border-color: rgba(201,168,76,0.3); transform: translateX(6px); }
   .feature-icon {
-    width: 44px;
-    height: 44px;
-    background: rgba(201,168,76,0.12);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 18px;
+    width: 44px; height: 44px; background: rgba(201,168,76,0.12);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 18px;
   }
-
-  .feature-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 6px;
-  }
-
+  .feature-title { font-size: 16px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
   .feature-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
 
   /* ─── SERVICES ─── */
   #services { background: var(--dark); }
-
   .services-intro {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 56px;
-    gap: 40px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 56px; gap: 40px;
   }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-  }
-
-  .service-card {
-    position: relative;
-    height: 420px;
-    overflow: hidden;
-    cursor: pointer;
-  }
-
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .service-card { position: relative; height: 380px; overflow: hidden; cursor: pointer; }
   .service-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s ease;
-    filter: brightness(0.6);
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease; filter: brightness(0.6);
   }
-
-  .service-card:hover img {
-    transform: scale(1.08);
-    filter: brightness(0.4);
-  }
-
+  .service-card:hover img { transform: scale(1.08); filter: brightness(0.4); }
   .service-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 32px;
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 28px;
     background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);
   }
-
   .service-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 12px;
-    letter-spacing: 0.15em;
-    color: var(--gold);
-    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif; font-size: 12px;
+    letter-spacing: 0.15em; color: var(--gold); margin-bottom: 10px;
   }
-
   .service-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 10px;
-    line-height: 1.2;
+    font-family: 'Playfair Display', serif; font-size: 22px;
+    font-weight: 700; color: var(--white); margin-bottom: 10px; line-height: 1.2;
   }
-
   .service-desc-hover {
-    font-size: 14px;
-    color: rgba(232,228,220,0.75);
-    line-height: 1.7;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s ease;
+    font-size: 13px; color: rgba(232,228,220,0.75); line-height: 1.7;
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
   }
-
   .service-card:hover .service-desc-hover { max-height: 80px; }
 
   /* ─── SAFETY ─── */
-  #safety { background: var(--dark2); }
-
+  #safety { background: var(--white); }
+  #safety .section-title { color: #111; }
+  #safety .section-sub { color: #555; }
   .safety-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-    margin-top: 60px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; margin-top: 60px;
   }
-
-  .safety-img-wrap {
-    position: relative;
-  }
-
+  .safety-img-wrap { position: relative; }
   .safety-img-wrap img {
-    width: 100%;
-    height: 500px;
-    object-fit: cover;
-    border-radius: 4px;
-    filter: brightness(0.9);
+    width: 100%; height: 500px; object-fit: cover; border-radius: 4px; filter: brightness(0.9);
   }
-
   .safety-badge {
-    position: absolute;
-    bottom: 32px;
-    right: -24px;
-    background: var(--gold);
-    color: var(--dark);
-    padding: 20px 28px;
-    border-radius: 2px;
-    text-align: center;
+    position: absolute; bottom: 32px; right: -24px;
+    background: var(--gold); color: var(--dark); padding: 20px 28px; border-radius: 2px; text-align: center;
   }
-
   .safety-badge-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 36px;
-    font-weight: 900;
-    line-height: 1;
-    display: block;
-    margin-bottom: 4px;
+    font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900;
+    line-height: 1; display: block; margin-bottom: 4px;
   }
-
-  .safety-badge-label {
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-weight: 600;
-  }
-
+  .safety-badge-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
   .safety-points { display: flex; flex-direction: column; gap: 20px; margin-top: 36px; }
-
   .safety-point {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    padding: 22px;
-    border-left: 2px solid rgba(201,168,76,0.3);
-    background: rgba(201,168,76,0.04);
+    display: flex; gap: 16px; align-items: flex-start; padding: 22px;
+    border-left: 2px solid rgba(201,168,76,0.3); background: rgba(201,168,76,0.04);
     transition: border-color 0.3s;
   }
-
   .safety-point:hover { border-color: var(--gold); }
-
   .sp-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
-
-  .sp-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 4px;
-  }
-
-  .sp-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .sp-title { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 4px; }
+  .sp-text { font-size: 13px; color: #666; line-height: 1.7; }
 
   /* ─── REVIEWS ─── */
   #reviews { background: var(--dark); }
-
   .reviews-intro {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 56px;
+    display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px;
   }
-
   .google-badge {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 22px;
-    border: 1px solid rgba(201,168,76,0.3);
-    border-radius: 4px;
-    text-decoration: none;
-    transition: border-color 0.2s, background 0.2s;
+    display: flex; align-items: center; gap: 12px; padding: 14px 22px;
+    border: 1px solid rgba(201,168,76,0.3); border-radius: 4px;
+    text-decoration: none; transition: border-color 0.2s, background 0.2s;
   }
-
-  .google-badge:hover {
-    border-color: var(--gold);
-    background: rgba(201,168,76,0.06);
-  }
-
+  .google-badge:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); }
   .g-logo {
-    font-size: 22px;
-    font-weight: 700;
+    font-size: 22px; font-weight: 700;
     background: linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     font-family: 'Playfair Display', serif;
   }
-
   .g-text { font-size: 13px; color: var(--muted); }
   .g-rating { font-size: 16px; font-weight: 600; color: var(--white); }
 
-  .reviews-carousel { overflow: hidden; }
-
-  .reviews-track {
-    display: flex;
-    gap: 24px;
-    transition: transform 0.5s ease;
-  }
-
-  .review-card {
-    flex: 0 0 calc(33.33% - 16px);
-    background: var(--dark3);
-    border: 0.5px solid rgba(255,255,255,0.07);
-    border-radius: 4px;
-    padding: 36px;
-    transition: border-color 0.3s;
-  }
-
-  .review-card:hover { border-color: rgba(201,168,76,0.3); }
-
-  .review-stars {
-    color: #FBBC05;
-    font-size: 16px;
-    letter-spacing: 2px;
-    margin-bottom: 16px;
-  }
-
-  .review-text {
-    font-size: 15px;
-    color: rgba(232,228,220,0.85);
-    line-height: 1.8;
-    margin-bottom: 28px;
-    font-style: italic;
-  }
-
-  .reviewer {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .reviewer-avatar {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: rgba(201,168,76,0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--gold);
-  }
-
-  .reviewer-name { font-size: 14px; font-weight: 600; color: var(--white); }
-  .reviewer-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-  .review-nav {
-    display: flex;
-    gap: 12px;
-    margin-top: 40px;
-  }
-
-  .rev-btn {
-    width: 44px;
-    height: 44px;
-    border: 1px solid rgba(201,168,76,0.4);
-    background: transparent;
-    border-radius: 50%;
-    color: var(--gold);
-    cursor: pointer;
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s, border-color 0.2s;
-  }
-
-  .rev-btn:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); }
-
   /* ─── FLEET ─── */
-  #fleet { background: var(--dark2); }
+  #fleet { background: #F7F7F8; padding: 80px 6%; }
 
-  .fleet-intro {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 56px;
+  .fleet-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 32px; gap: 24px; flex-wrap: wrap;
   }
+  .fleet-header .section-tag { color: #7C3AED; }
+  .fleet-header .section-tag::before { background: #7C3AED; }
+  .fleet-header .section-title { color: #111; margin-bottom: 0; }
 
-  .fleet-grid {
+  /* Filter tabs */
+  .fleet-filters {
+    display: flex; gap: 8px; margin-bottom: 36px; flex-wrap: wrap;
+  }
+  .fleet-filter-btn {
+    display: flex; align-items: center; gap: 7px;
+    padding: 9px 18px; border-radius: 999px; border: 1.5px solid #E0E0E8;
+    background: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px;
+    font-weight: 500; color: #555; cursor: pointer; transition: all 0.2s;
+  }
+  .fleet-filter-btn svg { width: 16px; height: 16px; opacity: 0.6; }
+  .fleet-filter-btn:hover { border-color: var(--gold); color: black; }
+  .fleet-filter-btn.active {
+    background: var(--gold); border-color: var(--gold); color: #fff;
+  }
+  .fleet-filter-btn.active svg { opacity: 1; }
+  .fleet-count {
+    background: rgba(255,255,255,0.25); border-radius: 999px;
+    padding: 1px 7px; font-size: 12px; font-weight: 600;
+  }
+  .fleet-filter-btn.active .fleet-count { background: rgba(255,255,255,0.3); }
+
+  /* Fleet grid */
+  .fleet-grid-new {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
   }
 
-  .fleet-card {
-    background: var(--dark3);
-    border: 0.5px solid rgba(255,255,255,0.07);
-    border-radius: 4px;
+  .fleet-card-new {
+    background: #fff; border-radius: 16px;
+    border: 1px solid #EBEBF0; overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: none;
+  }
+  .fleet-card-new.visible { display: block; }
+  .fleet-card-new:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.10);
+  }
+
+  .fleet-card-img {
+    position: relative; background: #F0F0F5;
+    height: 180px; display: flex; align-items: center; justify-content: center;
     overflow: hidden;
-    transition: transform 0.3s, border-color 0.3s;
+  }
+  .fleet-card-img img {
+    width: 90%; height: 100%; object-fit: contain;
+    transition: transform 0.4s;
+  }
+  .fleet-card-new:hover .fleet-card-img img { transform: scale(1.04); }
+
+  .fleet-category-tag {
+    position: absolute; top: 12px; left: 12px;
+    font-size: 11px; font-weight: 500; color: #666;
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(4px);
+    padding: 3px 10px; border-radius: 6px; letter-spacing: 0.02em;
+    text-transform: capitalize;
   }
 
-  .fleet-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(201,168,76,0.35);
-  }
+  .fleet-body { padding: 16px 18px 18px; }
 
-  .fleet-card img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    filter: brightness(0.88);
-    transition: filter 0.3s;
-  }
-
-  .fleet-card:hover img { filter: brightness(1); }
-
-  .fleet-info { padding: 24px; }
-
-  .fleet-name {
+  .fleet-name-new {
     font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 6px;
+    font-size: 17px; font-weight: 700; color: #111; margin-bottom: 2px;
+  }
+  .fleet-model {
+    font-size: 12px; color: #888; margin-bottom: 12px;
   }
 
-  .fleet-type {
-    font-size: 12px;
-    color: var(--gold);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
+  .fleet-specs-new {
+    display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .fleet-spec-new {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 12px; color: #555;
+  }
+  .fleet-spec-new svg { width: 14px; height: 14px; color: #888; flex-shrink: 0; }
+
+  .fleet-tags {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .fleet-tag {
+    font-size: 11px; color: #555; background: #F0F0F5;
+    padding: 3px 10px; border-radius: 6px;
   }
 
-  .fleet-specs {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
+  .fleet-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid #F0F0F5; padding-top: 14px;
   }
-
-  .fleet-spec {
-    font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 5px;
+  .fleet-price-new {
+    font-family: 'DM Sans', sans-serif;
   }
-
-  .fleet-spec span { color: rgba(232,228,220,0.6); }
-
-  .fleet-price {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--gold);
+  .fleet-price-from { font-size: 11px; color: #888; display: block; }
+  .fleet-price-amount {
+    font-size: 20px; font-weight: 700; color: #111; line-height: 1.2;
   }
-
-  .fleet-price small { font-size: 12px; color: var(--muted); font-family: 'DM Sans'; font-weight: 400; }
+  .fleet-book-btn {
+    background: black; color: #fff;
+    padding: 9px 18px; border-radius: 8px; border: none;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .fleet-book-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
 
   /* ─── FAQ ─── */
   #faq { background: var(--dark); }
-
   .faq-layout {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 80px;
-    margin-top: 60px;
-    align-items: start;
+    display: grid; grid-template-columns: 1fr 1.5fr;
+    gap: 80px; margin-top: 60px; align-items: start;
   }
-
   .faq-left .section-sub { margin-top: 16px; margin-bottom: 36px; }
-
   .faq-list { display: flex; flex-direction: column; gap: 2px; }
-
-  .faq-item {
-    border-bottom: 0.5px solid rgba(255,255,255,0.08);
-  }
-
+  .faq-item { border-bottom: 0.5px solid rgba(255,255,255,0.08); }
   .faq-q {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 24px 0;
-    cursor: pointer;
-    color: var(--white);
-    font-size: 16px;
-    font-weight: 500;
-    gap: 16px;
-    transition: color 0.2s;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 0; cursor: pointer; color: var(--white);
+    font-size: 16px; font-weight: 500; gap: 16px; transition: color 0.2s;
   }
-
   .faq-q:hover { color: var(--gold); }
-
   .faq-icon {
-    width: 28px;
-    height: 28px;
-    border: 1px solid rgba(201,168,76,0.4);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    color: var(--gold);
-    font-size: 18px;
-    transition: background 0.2s, transform 0.3s;
+    width: 28px; height: 28px; border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--gold); font-size: 18px; transition: background 0.2s, transform 0.3s;
   }
-
-  .faq-item.open .faq-icon {
-    background: var(--gold);
-    color: var(--dark);
-    transform: rotate(45deg);
-  }
-
+  .faq-item.open .faq-icon { background: var(--gold); color: var(--dark); transform: rotate(45deg); }
   .faq-a {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s ease;
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.8;
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+    font-size: 14px; color: var(--muted); line-height: 1.8;
   }
-
   .faq-a-inner { padding-bottom: 24px; }
-
   .faq-item.open .faq-a { max-height: 200px; }
 
   /* ─── CONTACT ─── */
-  #contact {
-    background: var(--dark2);
-    position: relative;
-    overflow: hidden;
-  }
-
+  #contact { background: var(--dark2); position: relative; overflow: hidden; }
   #contact::before {
-    content: '';
-    position: absolute;
-    top: -100px; right: -100px;
-    width: 600px;
-    height: 600px;
-    border-radius: 50%;
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px; border-radius: 50%;
     background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
     pointer-events: none;
   }
-
   .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 80px;
-    margin-top: 60px;
-    align-items: start;
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 80px; margin-top: 60px; align-items: start;
   }
-
   .contact-info { display: flex; flex-direction: column; gap: 32px; }
-
-  .contact-item {
-    display: flex;
-    gap: 18px;
-    align-items: flex-start;
-  }
-
+  .contact-item { display: flex; gap: 18px; align-items: flex-start; }
   .ci-icon {
-    width: 48px;
-    height: 48px;
-    background: rgba(201,168,76,0.1);
-    border: 1px solid rgba(201,168,76,0.25);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0;
+    width: 48px; height: 48px; background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.25); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
   }
-
   .ci-label { font-size: 12px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
   .ci-value { font-size: 16px; color: var(--white); font-weight: 500; margin-bottom: 2px; }
   .ci-sub { font-size: 13px; color: var(--muted); }
-
   .contact-form { display: flex; flex-direction: column; gap: 20px; }
-
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
   .form-group { display: flex; flex-direction: column; gap: 8px; }
-
   .form-group label { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-
   .form-group input,
   .form-group select,
   .form-group textarea {
-    background: var(--dark3);
-    border: 0.5px solid rgba(255,255,255,0.1);
-    border-radius: 2px;
-    padding: 14px 18px;
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    outline: none;
-    transition: border-color 0.2s;
-    resize: none;
+    background: var(--dark3); border: 0.5px solid rgba(255,255,255,0.1); border-radius: 2px;
+    padding: 14px 18px; color: var(--white); font-family: 'DM Sans', sans-serif;
+    font-size: 15px; outline: none; transition: border-color 0.2s; resize: none;
   }
-
   .form-group input:focus,
   .form-group select:focus,
-  .form-group textarea:focus {
-    border-color: rgba(201,168,76,0.5);
-  }
-
+  .form-group textarea:focus { border-color: rgba(201,168,76,0.5); }
   .form-group input::placeholder,
-  .form-group textarea::placeholder {
-    color: var(--muted);
-  }
-
+  .form-group textarea::placeholder { color: var(--muted); }
   .form-group select option { background: var(--dark3); }
-
   .form-submit {
-    background: var(--gold);
-    color: var(--dark);
-    border: none;
-    padding: 18px 40px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    cursor: pointer;
-    border-radius: 2px;
-    transition: background 0.2s, transform 0.2s;
-    align-self: flex-start;
+    background: var(--gold); color: var(--dark); border: none;
+    padding: 18px 40px; font-family: 'DM Sans', sans-serif; font-size: 14px;
+    font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; border-radius: 2px; transition: background 0.2s, transform 0.2s;
+    align-self: flex-start; width: 100%;
   }
-
   .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
 
   /* ─── FOOTER ─── */
   footer {
-    background: #080808;
-    padding: 60px 8% 40px;
+    background: #080808; padding: 60px 8% 40px;
     border-top: 0.5px solid rgba(201,168,76,0.15);
   }
-
   .footer-top {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 60px;
-    margin-bottom: 48px;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 48px;
   }
-
   .footer-brand .logo-text { font-size: 24px; }
   .footer-brand p { font-size: 14px; color: var(--muted); line-height: 1.8; margin-top: 16px; max-width: 280px; }
-
   .footer-col h4 {
-    font-size: 12px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 20px;
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
   }
-
   .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-
-  .footer-col ul li a {
-    font-size: 14px;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
+  .footer-col ul li a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
   .footer-col ul li a:hover { color: var(--white); }
-
   .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 0.5px solid rgba(255,255,255,0.06);
-    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 0.5px solid rgba(255,255,255,0.06); padding-top: 28px;
   }
-
   .footer-bottom p { font-size: 13px; color: var(--muted); }
-
   .social-links { display: flex; gap: 12px; }
-
   .social-link {
-    width: 36px;
-    height: 36px;
-    border: 0.5px solid rgba(255,255,255,0.12);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    text-decoration: none;
-    color: var(--muted);
-    transition: border-color 0.2s, color 0.2s;
+    width: 36px; height: 36px; border: 0.5px solid rgba(255,255,255,0.12);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; text-decoration: none; color: var(--muted); transition: border-color 0.2s, color 0.2s;
   }
-
   .social-link:hover { border-color: var(--gold); color: var(--gold); }
 
   /* ─── ANIMATIONS ─── */
@@ -1004,31 +571,93 @@
     from { opacity: 0; transform: translateY(30px); }
     to { opacity: 1; transform: translateY(0); }
   }
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
 
-  .reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ─── MOBILE ─── */
+  /* ════════════════════════════════════════
+     MOBILE RESPONSIVE — max-width: 768px
+  ════════════════════════════════════════ */
   @media (max-width: 900px) {
+    /* Navbar */
     .nav-links { display: none; }
-    .why-grid, .safety-layout, .contact-grid, .faq-layout { grid-template-columns: 1fr; gap: 40px; }
-    .services-grid, .fleet-grid { grid-template-columns: 1fr; }
-    .fleet-grid { grid-template-columns: 1fr 1fr; }
-    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
-    .form-row { grid-template-columns: 1fr; }
-    .safety-badge { right: 0; bottom: 16px; }
-    .reviews-intro { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .hamburger { display: flex; }
+
+    /* Hero */
+    .hero-content { padding: 0 6%; max-width: 100%; }
+    .hero-title { font-size: clamp(32px, 9vw, 52px); }
+    .hero-text-container { height: 100px; }
+    .hero-changing-text { font-size: 14px; }
+    .hero-btns { gap: 12px; }
+    .btn-primary, .btn-outline { padding: 13px 24px; font-size: 13px; }
+    .slide-indicators { bottom: 24px; left: 6%; }
+
+    /* Sections */
+    section { padding: 60px 5%; }
+    #fleet { padding: 60px 4%; }
+
+    /* Why Us */
+    .why-grid { grid-template-columns: 1fr; gap: 40px; }
+    .why-stats { grid-template-columns: 1fr 1fr; }
+
+    /* Services */
     .services-intro { flex-direction: column; }
-    .fleet-intro { flex-direction: column; align-items: flex-start; gap: 20px; }
-    .review-card { flex: 0 0 calc(90% - 12px); }
+    .services-grid { grid-template-columns: 1fr 1fr; gap: 2px; }
+    .service-card { height: 260px; }
+    .service-name { font-size: 18px; }
+
+    /* Safety */
+    .safety-layout { grid-template-columns: 1fr; gap: 40px; }
+    .safety-img-wrap img { height: 300px; }
+    .safety-badge { right: 0; bottom: 16px; }
+
+    /* Reviews */
+    .reviews-intro { flex-direction: column; align-items: flex-start; gap: 20px; }
+
+    /* Fleet new */
+    .fleet-header { flex-direction: column; align-items: flex-start; }
+    .fleet-grid-new { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fleet-card-img { height: 150px; }
+    .fleet-name-new { font-size: 15px; }
+    .fleet-price-amount { font-size: 17px; }
+
+    /* FAQ */
+    .faq-layout { grid-template-columns: 1fr; gap: 40px; }
+
+    /* Contact */
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+
+    /* Footer */
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    /* Tiny phones */
+    section { padding: 48px 4%; }
+    #fleet { padding: 48px 4%; }
+
+    .hero-title { font-size: 32px; }
+    .hero-btns { flex-direction: column; }
+    .btn-primary, .btn-outline { width: 100%; text-align: center; }
+
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { height: 240px; }
+
+    .fleet-grid-new { grid-template-columns: 1fr; gap: 16px; }
+    .fleet-card-img { height: 180px; }
+
+    .why-stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat-num { font-size: 30px; }
+
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+
+    .fleet-filters { gap: 6px; }
+    .fleet-filter-btn { padding: 7px 14px; font-size: 13px; }
+
+    .faq-q { font-size: 14px; }
+    .contact-item { flex-direction: column; gap: 10px; }
+    .ci-icon { width: 40px; height: 40px; font-size: 16px; }
   }
 </style>
 </head>
@@ -1037,7 +666,7 @@
 <!-- NAVBAR -->
 <nav id="navbar">
   <a class="nav-logo" href="#">
-    <div ><img src="./images/logo.webp" class="logo-icon" alt="MamtaTravels Logo"></div>
+    <div><img src="./images/logo.webp" class="logo-icon" alt="MamtaTravels Logo" onerror="this.style.display='none'"></div>
     <span class="logo-text">Mamta<span>Travels</span></span>
   </a>
   <ul class="nav-links">
@@ -1049,7 +678,21 @@
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#contact" class="nav-cta">Book Now</a></li>
   </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
 </nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#why-us" onclick="closeMobileNav()">Why Us</a>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#safety" onclick="closeMobileNav()">Safety</a>
+  <a href="#reviews" onclick="closeMobileNav()">Reviews</a>
+  <a href="#fleet" onclick="closeMobileNav()">Fleet</a>
+  <a href="#faq" onclick="closeMobileNav()">FAQ</a>
+  <a href="#contact" class="nav-cta" onclick="closeMobileNav()">Book Now</a>
+</div>
 
 <!-- HERO -->
 <section id="hero">
@@ -1059,14 +702,13 @@
     <div class="slide slide-3"></div>
     <div class="slide slide-4"></div>
   </div>
-
   <div class="hero-content">
     <div class="hero-tag">Premium Travel Experience</div>
     <h1 class="hero-title">Journey Beyond<br><em>Expectations</em></h1>
     <div class="hero-text-container">
-      <p class="hero-changing-text visible" id="ht-0">World-class chauffeurs, immaculate vehicles — every ride an experience crafted for you.</p>
+      <p class="hero-changing-text visible" id="ht-0">World-class chauffeurs, immaculate vehicles — every ride crafted for you.</p>
       <p class="hero-changing-text" id="ht-1">From airport transfers to cross-country escapes, we arrive on time, every time.</p>
-      <p class="hero-changing-text" id="ht-2">Your safety is our obsession — GPS-tracked, insured, and always accountable.</p>
+      <p class="hero-changing-text" id="ht-2">Your safety is our obsession — GPS-tracked, insured, always accountable.</p>
       <p class="hero-changing-text" id="ht-3">Luxury doesn't have to be complicated.</p>
     </div>
     <div class="hero-btns">
@@ -1074,7 +716,6 @@
       <a href="#fleet" class="btn-outline">View Our Fleet</a>
     </div>
   </div>
-
   <div class="slide-indicators">
     <div class="slide-dot active" onclick="goToSlide(0)"></div>
     <div class="slide-dot" onclick="goToSlide(1)"></div>
@@ -1088,55 +729,31 @@
   <div class="why-grid">
     <div class="why-left reveal">
       <div class="section-tag">Why MamtaTravels</div>
-      <h2 class="section-title">We Don't Just<br>Drive. We <em>Deliver.</em></h2>
-      <p class="section-sub">Over a decade of moving people who value their time, comfort, and peace of mind. We built MamtaTravels on a simple promise: every journey should feel first class.</p>
+      <h2 class="section-title" style="color:#111;">We Don't Just<br>Drive. We <em>Deliver.</em></h2>
+      <p class="section-sub" style="color:#555;">Over a decade of moving people who value their time, comfort, and peace of mind. We built MamtaTravels on a simple promise: every journey should feel first class.</p>
       <div class="why-stats">
-        <div class="stat-card">
-          <div class="stat-num">12K+</div>
-          <div class="stat-label">Happy Travellers</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">98%</div>
-          <div class="stat-label">On-Time Rate</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">5★</div>
-          <div class="stat-label">Google Rating</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">10+</div>
-          <div class="stat-label">Years Experience</div>
-        </div>
+        <div class="stat-card"><div class="stat-num">12K+</div><div class="stat-label">Happy Travellers</div></div>
+        <div class="stat-card"><div class="stat-num">98%</div><div class="stat-label">On-Time Rate</div></div>
+        <div class="stat-card"><div class="stat-num">5★</div><div class="stat-label">Google Rating</div></div>
+        <div class="stat-card"><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
       </div>
     </div>
     <div class="why-features reveal">
       <div class="why-feature">
         <div class="feature-icon">1</div>
-        <div>
-          <div class="feature-title">Experienced Professionals</div>
-          <p class="feature-desc"> More than 10 years of experience in providing premium travel services across the country.</p>
-        </div>
+        <div><div class="feature-title">Experienced Professionals</div><p class="feature-desc">More than 10 years of experience in providing premium travel services across the country.</p></div>
       </div>
       <div class="why-feature">
         <div class="feature-icon">2</div>
-        <div>
-          <div class="feature-title">Punctuality Guaranteed</div>
-          <p class="feature-desc">We monitor your flight, track traffic, and plan around it. If we're ever late, your next ride is on us.</p>
-        </div>
+        <div><div class="feature-title">Punctuality Guaranteed</div><p class="feature-desc">We monitor your flight, track traffic, and plan around it. If we're ever late, your next ride is on us.</p></div>
       </div>
       <div class="why-feature">
         <div class="feature-icon">3</div>
-        <div>
-          <div class="feature-title">Transparent Pricing</div>
-          <p class="feature-desc">No surge pricing, no hidden charges. The price you see at booking is the price you pay — full stop.</p>
-        </div>
+        <div><div class="feature-title">Transparent Pricing</div><p class="feature-desc">No surge pricing, no hidden charges. The price you see at booking is the price you pay — full stop.</p></div>
       </div>
       <div class="why-feature">
         <div class="feature-icon">4</div>
-        <div>
-          <div class="feature-title">24/7 Concierge Support</div>
-          <p class="feature-desc">Real humans, always available. Call, WhatsApp, or email — we respond within minutes, day or night.</p>
-        </div>
+        <div><div class="feature-title">24/7 Concierge Support</div><p class="feature-desc">Real humans, always available. Call, WhatsApp, or email — we respond within minutes, day or night.</p></div>
       </div>
     </div>
   </div>
@@ -1157,7 +774,7 @@
       <div class="service-overlay">
         <div class="service-num">01</div>
         <div class="service-name">Airport Transfers</div>
-        <div class="service-desc-hover">Flight-tracked pickups and drop-offs. We wait,  even when flights are delayed.</div>
+        <div class="service-desc-hover">Flight-tracked pickups and drop-offs. We wait, even when flights are delayed.</div>
       </div>
     </div>
     <div class="service-card">
@@ -1165,15 +782,15 @@
       <div class="service-overlay">
         <div class="service-num">02</div>
         <div class="service-name">Outstation Trips</div>
-        <div class="service-desc-hover">Comfortable long-distance rides </div>
+        <div class="service-desc-hover">Comfortable long-distance rides with experienced drivers.</div>
       </div>
     </div>
     <div class="service-card">
-      <img src="./images/asian-woman-using-smartphone-while-carrying-luggage-on-escalator-at-train-station.webp" alt="Corporate Travel" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80" alt="Corporate Travel" loading="lazy">
       <div class="service-overlay">
         <div class="service-num">03</div>
         <div class="service-name">Corporate Travel</div>
-        <div class="service-desc-hover">dedicated vehicle allocation for your business needs.</div>
+        <div class="service-desc-hover">Dedicated vehicle allocation for your business needs.</div>
       </div>
     </div>
     <div class="service-card">
@@ -1181,7 +798,7 @@
       <div class="service-overlay">
         <div class="service-num">04</div>
         <div class="service-name">Wedding & Events</div>
-        <div class="service-desc-hover"> multi-car coordination for your most special day.</div>
+        <div class="service-desc-hover">Multi-car coordination for your most special day.</div>
       </div>
     </div>
     <div class="service-card">
@@ -1189,7 +806,7 @@
       <div class="service-overlay">
         <div class="service-num">05</div>
         <div class="service-name">City Sightseeing</div>
-        <div class="service-desc-hover">Half-day and full-day packages with knowledgeable local drivers as your guide.</div>
+        <div class="service-desc-hover">Half-day and full-day packages with knowledgeable local drivers.</div>
       </div>
     </div>
     <div class="service-card">
@@ -1214,38 +831,14 @@
       </div>
     </div>
     <div class="reveal">
-      <div class="section-tag">Safety First</div>
-      <h2 class="section-title">Your Safety is<br>Our <em>Priority.</em></h2>
-      <p class="section-sub">Every vehicle, every driver, every trip — engineered to keep you safe. We treat safety not as a feature, but as the foundation.</p>
+      <div class="section-tag" style="color:var(--gold);">Safety First</div>
+      <h2 class="section-title" style="color:#111;">Your Safety is<br>Our <em>Priority.</em></h2>
+      <p class="section-sub" style="color:#555;">Every vehicle, every driver, every trip — engineered to keep you safe.</p>
       <div class="safety-points">
-        <div class="safety-point">
-          <div class="sp-icon">📍</div>
-          <div>
-            <div class="sp-title">Real-Time GPS Tracking</div>
-            <p class="sp-text">Share your live trip with family. Our fleet is tracked 24/7 and all journeys are logged and monitored.</p>
-          </div>
-        </div>
-        <div class="safety-point">
-          <div class="sp-icon">🧑‍✈️</div>
-          <div>
-            <div class="sp-title">Verified, Trained Chauffeurs</div>
-            <p class="sp-text">Police-verified drivers with defensive driving certification, regular health checks, and zero-tolerance alcohol policy.</p>
-          </div>
-        </div>
-        <div class="safety-point">
-          <div class="sp-icon">🛡️</div>
-          <div>
-            <div class="sp-title">Fully Insured Vehicles</div>
-            <p class="sp-text">Comprehensive insurance coverage on all vehicles, plus passenger liability cover on every booking.</p>
-          </div>
-        </div>
-        <div class="safety-point">
-          <div class="sp-icon">🔧</div>
-          <div>
-            <div class="sp-title">Regular Vehicle Inspections</div>
-            <p class="sp-text">Every car undergoes mandatory safety inspection before each trip. Tyres, brakes, and fluids — checked without exception.</p>
-          </div>
-        </div>
+        <div class="safety-point"><div class="sp-icon">📍</div><div><div class="sp-title">Real-Time GPS Tracking</div><p class="sp-text">Share your live trip with family. Our fleet is tracked 24/7 and all journeys are logged.</p></div></div>
+        <div class="safety-point"><div class="sp-icon">🧑‍✈️</div><div><div class="sp-title">Verified, Trained Chauffeurs</div><p class="sp-text">Police-verified drivers with defensive driving certification and zero-tolerance alcohol policy.</p></div></div>
+        <div class="safety-point"><div class="sp-icon">🛡️</div><div><div class="sp-title">Fully Insured Vehicles</div><p class="sp-text">Comprehensive insurance coverage plus passenger liability cover on every booking.</p></div></div>
+        <div class="safety-point"><div class="sp-icon">🔧</div><div><div class="sp-title">Regular Vehicle Inspections</div><p class="sp-text">Every car undergoes mandatory safety inspection before each trip.</p></div></div>
       </div>
     </div>
   </div>
@@ -1266,159 +859,243 @@
       </div>
     </a>
   </div>
-  <!-- <div class="reviews-carousel" id="reviewsCarousel">
-    <div class="reviews-track" id="reviewsTrack">
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">"Booked RoyalRide for our Chennai to Coorg trip. The car was spotless, AC was perfect, and the driver knew every stop we needed. Will never use anyone else."</p>
-        <div class="reviewer">
-          <div class="reviewer-avatar">AR</div>
-          <div>
-            <div class="reviewer-name">Aravind Rajan</div>
-            <div class="reviewer-meta">Outstation Trip · Google Review</div>
-          </div>
-        </div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">"Our entire wedding convoy — 12 vehicles, perfectly coordinated. Not a single delay, not a single problem. The team went above and beyond every expectation."</p>
-        <div class="reviewer">
-          <div class="reviewer-avatar">PM</div>
-          <div>
-            <div class="reviewer-name">Priya Muralidharan</div>
-            <div class="reviewer-meta">Wedding Package · Google Review</div>
-          </div>
-        </div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">"Flight was delayed by 3 hours and the driver was still there waiting with a nameplate. Called me the moment I landed. That's the kind of service you remember."</p>
-        <div class="reviewer">
-          <div class="reviewer-avatar">SK</div>
-          <div>
-            <div class="reviewer-name">Sanjay Kumar</div>
-            <div class="reviewer-meta">Airport Transfer · Google Review</div>
-          </div>
-        </div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">"Our company has been using RoyalRide for executive transfers for 2 years. Consistent, professional, and the invoicing is always clean. Best corporate travel partner."</p>
-        <div class="reviewer">
-          <div class="reviewer-avatar">NV</div>
-          <div>
-            <div class="reviewer-name">Nithya Venkat</div>
-            <div class="reviewer-meta">Corporate Account · Google Review</div>
-          </div>
-        </div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">"Took the family on a temple tour of Tamil Nadu — 5 days, 4 cities. Our chauffeur was knowledgeable, patient with kids, and genuinely wonderful company. A true gem."</p>
-        <div class="reviewer">
-          <div class="reviewer-avatar">LB</div>
-          <div>
-            <div class="reviewer-name">Lakshmi Balasubramaniam</div>
-            <div class="reviewer-meta">Tour Package · Google Review</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div> -->
-  <!-- <div class="review-nav">
-    <button class="rev-btn" id="revPrev" onclick="shiftReview(-1)">←</button>
-    <button class="rev-btn" id="revNext" onclick="shiftReview(1)">→</button>
-  </div> -->
 </section>
 
-<!-- FLEET -->
+<!-- FLEET — REDESIGNED -->
 <section id="fleet">
-  <div class="fleet-intro">
-    <div class="reveal">
+  <div class="fleet-header reveal">
+    <div>
       <div class="section-tag">Our Fleet</div>
-      <h2 class="section-title">Choose Your<br><em>Ride.</em></h2>
+      <h2 class="section-title">Choose Your <em>Ride.</em></h2>
     </div>
-    <p class="section-sub reveal">Every vehicle is regularly serviced, deep-cleaned, and stocked with water, tissues, and phone chargers.</p>
+    <p class="section-sub" style="color:#555; max-width:380px;">Every vehicle is regularly serviced, deep-cleaned, and stocked with water, tissues, and phone chargers.</p>
   </div>
-  <div class="fleet-grid">
-    <div class="fleet-card reveal">
-      <img src="./images/toyota_innova_crysta-2.webp" alt="Toyota Innova" loading="lazy">
-      <div class="fleet-info">
-        <div class="fleet-name">Toyota Innova Crysta</div>
-        <div class="fleet-type">Premium MPV</div>
-        <div class="fleet-specs">
-          <span class="fleet-spec">👥 <span>7 Passengers</span></span>
-          <span class="fleet-spec">❄️ <span>Dual Zone AC</span></span>
-          <span class="fleet-spec">🔌 <span>USB Charging</span></span>
+
+  <!-- Filter tabs -->
+  <div class="fleet-filters reveal">
+    <button class="fleet-filter-btn active" onclick="filterFleet('all', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      All Vehicles <span class="fleet-count">6</span>
+    </button>
+    <button class="fleet-filter-btn" onclick="filterFleet('sedan', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3a2 2 0 01-2-2v-4a2 2 0 012-2h2l3-4h8l3 4h2a2 2 0 012 2v4a2 2 0 01-2 2h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+      Sedans <span class="fleet-count">2</span>
+    </button>
+    <button class="fleet-filter-btn" onclick="filterFleet('suv', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17H2a2 2 0 01-2-2V9a2 2 0 012-2h3l3-3h6l3 3h3a2 2 0 012 2v6a2 2 0 01-2 2h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+      SUVs <span class="fleet-count">2</span>
+    </button>
+    <button class="fleet-filter-btn" onclick="filterFleet('van', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="22" height="13" rx="2"/><path d="M1 10h22M8 6V3"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg>
+      Vans &amp; Coaches <span class="fleet-count">2</span>
+    </button>
+  </div>
+
+  <!-- Fleet cards -->
+  <div class="fleet-grid-new reveal">
+
+    <!-- Sedan 1 -->
+    <div class="fleet-card-new visible" data-cat="sedan">
+      <div class="fleet-card-img">
+        <span class="fleet-category-tag">Sedan</span>
+        <img src="./images/maruti_suzuki_dzire.webp" alt="Swift Dzire" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&q=80'">
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name-new">Economy Sedan</div>
+        <div class="fleet-model">Maruti Suzuki Dzire</div>
+        <div class="fleet-specs-new">
+          <span class="fleet-spec-new">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            4 Passengers
+          </span>
+          <span class="fleet-spec-new">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+            2 Bags
+          </span>
         </div>
-        <!-- <div class="fleet-price">₹18/km <small>· Min 150 km</small></div> -->
+        <div class="fleet-tags">
+          <span class="fleet-tag">AC</span>
+          <span class="fleet-tag">Music System</span>
+          <span class="fleet-tag">CNG / Petrol</span>
+        </div>
+        <div class="fleet-footer">
+          <div class="fleet-price-new">
+          </div>
+          <a href="#contact" class="fleet-book-btn">Book Now</a>
+        </div>
       </div>
     </div>
-    <div class="fleet-card reveal">
-      <img src="./images/10342.webp" alt="Mercedes E-Class" loading="lazy">
-      <div class="fleet-info">
-        <div class="fleet-name">Mercedes-Benz E-Class</div>
-        <div class="fleet-type">Executive Luxury Sedan</div>
-        <div class="fleet-specs">
-          <span class="fleet-spec">👥 <span>4 Passengers</span></span>
-          <span class="fleet-spec">🌟 <span>Leather Seats</span></span>
-          <span class="fleet-spec">📶 <span>Wi-Fi Onboard</span></span>
+
+    <!-- Sedan 2 -->
+    <div class="fleet-card-new visible" data-cat="sedan">
+      <div class="fleet-card-img">
+        <span class="fleet-category-tag">Sedan</span>
+        <img src="./images/10342.webp" alt="Mercedes E-Class" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=400&q=80'">
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name-new">Executive Sedan</div>
+        <div class="fleet-model">Mercedes-Benz E-Class</div>
+        <div class="fleet-specs-new">
+          <span class="fleet-spec-new">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            4 Passengers
+          </span>
+          <span class="fleet-spec-new">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+            3 Bags
+          </span>
         </div>
-        <!-- <div class="fleet-price">₹42/km <small>· Min 100 km</small></div> -->
+        <div class="fleet-tags">
+          <span class="fleet-tag">Leather Seats</span>
+          <span class="fleet-tag">Wi-Fi</span>
+          <span class="fleet-tag">Premium Audio</span>
+        </div>
+        <div class="fleet-footer">
+          <div class="fleet-price-new">
+            <!-- <span class="fleet-price-from">From</span>
+            <span class="fleet-price-amount">₹8,000</span> -->
+          </div>
+          <a href="#contact" class="fleet-book-btn">Book Now</a>
+        </div>
       </div>
     </div>
-    <div class="fleet-card reveal">
-      <img src="./images/toyota_fortuner-1.webp" alt="Toyota Fortuner" loading="lazy">
-      <div class="fleet-info">
-        <div class="fleet-name">Toyota Fortuner</div>
-        <div class="fleet-type">Premium SUV</div>
-        <div class="fleet-specs">
-          <span class="fleet-spec">👥 <span>6 Passengers</span></span>
-          <span class="fleet-spec">🏔️ <span>AWD Available</span></span>
-          <span class="fleet-spec">🎵 <span>Premium Audio</span></span>
+
+    <!-- SUV 1 -->
+    <div class="fleet-card-new visible" data-cat="suv">
+      <div class="fleet-card-img">
+        <span class="fleet-category-tag">SUV</span>
+        <img src="./images/toyota_innova_crysta-2.webp" alt="Toyota Innova" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1590362891991-f776e747a588?w=400&q=80'">
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name-new">Deluxe SUV</div>
+        <div class="fleet-model">Toyota Innova Crysta</div>
+        <div class="fleet-specs-new">
+          <span class="fleet-spec-new">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            7 Passengers
+          </span>
+          <span class="fleet-spec-new">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+            4 Bags
+          </span>
         </div>
-        <!-- <div class="fleet-price">₹28/km <small>· Min 120 km</small></div> -->
+        <div class="fleet-tags">
+          <span class="fleet-tag">AC</span>
+          <span class="fleet-tag">Captain Seats</span>
+          <span class="fleet-tag">USB Charging</span>
+        </div>
+        <div class="fleet-footer">
+          <div class="fleet-price-new">
+            <!-- <span class="fleet-price-from">From</span>
+            <span class="fleet-price-amount">₹4,000</span> -->
+          </div>
+          <a href="#contact" class="fleet-book-btn">Book Now</a>
+        </div>
       </div>
     </div>
-    <div class="fleet-card reveal">
-      <img src="./images/tempo_traveller_small-1.webp" alt="Tempo Traveller" loading="lazy">
-      <div class="fleet-info">
-        <div class="fleet-name">Tempo Traveller 12-Seat</div>
-        <div class="fleet-type">Group Travel</div>
-        <div class="fleet-specs">
-          <span class="fleet-spec">👥 <span>12 Passengers</span></span>
-          <span class="fleet-spec">🛏️ <span>Push-Back Seats</span></span>
-          <span class="fleet-spec">📺 <span>LCD Screen</span></span>
+
+    <!-- SUV 2 -->
+    <div class="fleet-card-new visible" data-cat="suv">
+      <div class="fleet-card-img">
+        <span class="fleet-category-tag">SUV</span>
+        <img src="./images/toyota_fortuner-1.webp" alt="Toyota Fortuner" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=400&q=80'">
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name-new">Premium SUV</div>
+        <div class="fleet-model">Toyota Fortuner</div>
+        <div class="fleet-specs-new">
+          <span class="fleet-spec-new">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            6 Passengers
+          </span>
+          <span class="fleet-spec-new">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+            4 Bags
+          </span>
         </div>
-        <!-- <div class="fleet-price">₹22/km <small>· Min 200 km</small></div> -->
+        <div class="fleet-tags">
+          <span class="fleet-tag">AC</span>
+          <span class="fleet-tag">4x4 Available</span>
+          <span class="fleet-tag">Leather Seats</span>
+        </div>
+        <div class="fleet-footer">
+          <div class="fleet-price-new">
+            <!-- <span class="fleet-price-from">From</span>
+            <span class="fleet-price-amount">₹6,500</span> -->
+          </div>
+          <a href="#contact" class="fleet-book-btn">Book Now</a>
+        </div>
       </div>
     </div>
-    <div class="fleet-card reveal">
-      <img src="./images/maruti_suzuki_dzire.webp" alt="Swift Dzire" loading="lazy">
-      <div class="fleet-info">
-        <div class="fleet-name">Maruti Swift Dzire</div>
-        <div class="fleet-type">Economy Sedan</div>
-        <div class="fleet-specs">
-          <span class="fleet-spec">👥 <span>4 Passengers</span></span>
-          <span class="fleet-spec">⛽ <span>CNG / Petrol</span></span>
-          <span class="fleet-spec">💨 <span>Full AC</span></span>
+
+    <!-- Van -->
+    <div class="fleet-card-new visible" data-cat="van">
+      <div class="fleet-card-img">
+        <span class="fleet-category-tag">Van</span>
+        <img src="./images/tempo_traveller_small-1.webp" alt="Tempo Traveller" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=400&q=80'">
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name-new">Small Van</div>
+        <div class="fleet-model">Tempo Traveller</div>
+        <div class="fleet-specs-new">
+          <span class="fleet-spec-new">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            12 Passengers
+          </span>
+          <span class="fleet-spec-new">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+            8 Bags
+          </span>
         </div>
-        <!-- <div class="fleet-price">₹12/km <small>· Min 80 km</small></div> -->
+        <div class="fleet-tags">
+          <span class="fleet-tag">AC</span>
+          <span class="fleet-tag">Pushback Seats</span>
+          <span class="fleet-tag">LCD Screen</span>
+        </div>
+        <div class="fleet-footer">
+          <div class="fleet-price-new">
+            <!-- <span class="fleet-price-from">From</span>
+            <span class="fleet-price-amount">₹5,500</span> -->
+          </div>
+          <a href="#contact" class="fleet-book-btn">Book Now</a>
+        </div>
       </div>
     </div>
-    <div class="fleet-card reveal">
-      <img src="./images/luxury_coach-1.webp" alt="Volvo Bus" loading="lazy">
-      <div class="fleet-info">
-        <div class="fleet-name">Volvo Coach 32-Seat</div>
-        <div class="fleet-type">Luxury Coach</div>
-        <div class="fleet-specs">
-          <span class="fleet-spec">👥 <span>32 Passengers</span></span>
-          <span class="fleet-spec">🛏️ <span>Reclining Seats</span></span>
-          <span class="fleet-spec">🚽 <span>On-Board Toilet</span></span>
+
+    <!-- Coach -->
+    <div class="fleet-card-new visible" data-cat="van">
+      <div class="fleet-card-img">
+        <span class="fleet-category-tag">Coach</span>
+        <img src="./images/luxury_coach-1.webp" alt="Volvo Coach" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=400&q=80'">
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name-new">Luxury Coach</div>
+        <div class="fleet-model">Volvo 32-Seat</div>
+        <div class="fleet-specs-new">
+          <span class="fleet-spec-new">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            32 Passengers
+          </span>
+          <span class="fleet-spec-new">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+            40 Bags
+          </span>
         </div>
-        <!-- <div class="fleet-price">₹55/km <small>· Min 300 km</small></div> -->
+        <div class="fleet-tags">
+          <span class="fleet-tag">AC</span>
+          <span class="fleet-tag">Reclining Seats</span>
+          <span class="fleet-tag">Entertainment</span>
+        </div>
+        <div class="fleet-footer">
+          <div class="fleet-price-new">
+            <!-- <span class="fleet-price-from">From</span>
+            <span class="fleet-price-amount">₹18,000</span> -->
+          </div>
+          <a href="#contact" class="fleet-book-btn">Book Now</a>
+        </div>
       </div>
     </div>
+
   </div>
 </section>
 
@@ -1433,45 +1110,27 @@
     </div>
     <div class="faq-list reveal">
       <div class="faq-item open">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          How do I make a booking?
-          <span class="faq-icon">+</span>
-        </div>
+        <div class="faq-q" onclick="toggleFaq(this)">How do I make a booking?<span class="faq-icon">+</span></div>
         <div class="faq-a"><div class="faq-a-inner">You can book via WhatsApp, phone call, or through our contact form below. We confirm your booking within 15 minutes and send all driver details 2 hours before your trip.</div></div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          Do you charge extra for late-night pickups?
-          <span class="faq-icon">+</span>
-        </div>
+        <div class="faq-q" onclick="toggleFaq(this)">Do you charge extra for late-night pickups?<span class="faq-icon">+</span></div>
         <div class="faq-a"><div class="faq-a-inner">A nominal night surcharge of 20% applies between 11 PM and 5 AM. All charges are communicated upfront before confirmation — no surprises.</div></div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          What is your cancellation policy?
-          <span class="faq-icon">+</span>
-        </div>
+        <div class="faq-q" onclick="toggleFaq(this)">What is your cancellation policy?<span class="faq-icon">+</span></div>
         <div class="faq-a"><div class="faq-a-inner">Free cancellation up to 4 hours before your trip. Cancellations within 4 hours incur a 30% convenience fee. For outstation bookings, free cancellation window is 12 hours.</div></div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          Can I request a specific driver?
-          <span class="faq-icon">+</span>
-        </div>
+        <div class="faq-q" onclick="toggleFaq(this)">Can I request a specific driver?<span class="faq-icon">+</span></div>
         <div class="faq-a"><div class="faq-a-inner">Absolutely. If you've had a great experience with one of our chauffeurs, mention their name or ID when booking and we'll do our best to assign them, subject to availability.</div></div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          Are your prices all-inclusive?
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-a"><div class="faq-a-inner">Yes. Our quoted price includes driver allowance, fuel, and toll charges. Parking fees (if any) will be actuals. For multi-day trips, driver accommodation is provided by us at no extra cost to you.</div></div>
+        <div class="faq-q" onclick="toggleFaq(this)">Are your prices all-inclusive?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Our quoted price includes driver allowance, fuel, and toll charges. Parking fees (if any) will be actuals. For multi-day trips, driver accommodation is provided by us at no extra cost.</div></div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          Do you provide GST invoices for corporate bookings?
-          <span class="faq-icon">+</span>
-        </div>
+        <div class="faq-q" onclick="toggleFaq(this)">Do you provide GST invoices for corporate bookings?<span class="faq-icon">+</span></div>
         <div class="faq-a"><div class="faq-a-inner">Yes, we are GST-registered and provide proper tax invoices for all corporate and business bookings. We also offer monthly billing arrangements for high-frequency corporate clients.</div></div>
       </div>
     </div>
@@ -1490,15 +1149,15 @@
         <div class="ci-icon">📞</div>
         <div>
           <div class="ci-label">Phone & WhatsApp</div>
-          <div class="ci-value">+91 8979944166 </div>
+          <div class="ci-value">+91 8979944166</div>
           <div class="ci-sub">Available 24/7 for bookings and support</div>
         </div>
       </div>
       <div class="contact-item">
         <div class="ci-icon">✉️</div>
         <div>
-          <div class="ci-label">Email Us </div>
-          <div class="ci-value">bookings @ mamtatravels1234@gmail.com</div>
+          <div class="ci-label">Email Us</div>
+          <div class="ci-value">mamtatravels1234@gmail.com</div>
           <div class="ci-sub">We reply within 30 minutes</div>
         </div>
       </div>
@@ -1507,7 +1166,6 @@
         <div>
           <div class="ci-label">Our Office</div>
           <div class="ci-value">56 MIG, Shaheed Nagar, Agra</div>
-          <div class="ci-sub"></div>
         </div>
       </div>
       <div class="contact-item">
@@ -1519,50 +1177,49 @@
         </div>
       </div>
     </div>
-
     <div class="reveal">
       <div class="contact-form" id="contactForm">
         <div class="form-row">
           <div class="form-group">
             <label>Your Name</label>
-            <input type="text" placeholder="Karthik Selvam">
+            <input id="f-name" type="text" placeholder="Karthik Selvam">
           </div>
           <div class="form-group">
             <label>Phone Number</label>
-            <input type="tel" placeholder="+91 98765 43210">
+            <input id="f-phone" type="tel" placeholder="+91 98765 43210">
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
             <label>Pickup Location</label>
-            <input type="text" placeholder="Chennai Airport, T2">
+            <input id="f-pickup" type="text" placeholder="Agra, Taj Mahal Gate">
           </div>
           <div class="form-group">
             <label>Drop Location</label>
-            <input type="text" placeholder="Coimbatore, City">
+            <input id="f-drop" type="text" placeholder="Delhi Airport, T3">
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
             <label>Travel Date</label>
-            <input type="date">
+            <input id="f-date" type="date">
           </div>
           <div class="form-group">
             <label>Vehicle Type</label>
-            <select>
+            <select id="f-vehicle">
               <option value="">Select vehicle…</option>
               <option>Economy — Swift Dzire</option>
-              <option>Premium MPV — Innova Crysta</option>
-              <option>Premium SUV — Fortuner</option>
               <option>Executive — Mercedes E-Class</option>
-              <option>Group — Tempo Traveller</option>
-              <option>Coach — Volvo 32-Seat</option>
+              <option>Deluxe SUV — Innova Crysta</option>
+              <option>Premium SUV — Fortuner</option>
+              <option>Group Van — Tempo Traveller</option>
+              <option>Luxury Coach — Volvo 32-Seat</option>
             </select>
           </div>
         </div>
         <div class="form-group">
           <label>Additional Requests</label>
-          <textarea rows="4" placeholder="Child seat, extra stops, special instructions…"></textarea>
+          <textarea id="f-notes" rows="4" placeholder="Child seat, extra stops, special instructions…"></textarea>
         </div>
         <button class="form-submit" onclick="handleSubmit()">Request a Quote →</button>
       </div>
@@ -1574,8 +1231,8 @@
 <footer>
   <div class="footer-top">
     <div class="footer-brand">
-      <div class="nav-logo" style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
-        <div ></div><img src="./images/logo.webp" class="logo-icon" alt="MamtaTravels Logo"></div>
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+        <img src="./images/logo.webp" class="logo-icon" alt="MamtaTravels Logo" onerror="this.style.display='none'">
         <span class="logo-text">Mamta<span>Travels</span></span>
       </div>
       <p>Premium travel experiences. Punctual. Safe. Unforgettable.</p>
@@ -1601,14 +1258,13 @@
       </ul>
     </div>
     <div class="footer-col">
-      <br>
       <h4>Popular Routes</h4>
       <ul>
-        <li><a href="#">Same Agra</a></li>
-        <li><a href="#">Same Delhi</a></li>
-        <li><a href="#">Golden Triangle (Delhi, Agra, Jaipur)</a></li>
+        <li><a href="#">Agra Sightseeing</a></li>
+        <li><a href="#">Delhi to Agra</a></li>
+        <li><a href="#">Golden Triangle Tour</a></li>
         <li><a href="#">Delhi Airport Pickup</a></li>
-        <li><a href="#">Rajathan Tour</a></li>
+        <li><a href="#">Rajasthan Tour</a></li>
       </ul>
     </div>
   </div>
@@ -1624,11 +1280,24 @@
 </footer>
 
 <script>
-// ─── HERO SLIDE SHOW ───
+// ─── MOBILE NAV ───
+function toggleMobileNav() {
+  const nav = document.getElementById('mobileNav');
+  const ham = document.getElementById('hamburger');
+  nav.classList.toggle('open');
+  ham.classList.toggle('open');
+  document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+}
+function closeMobileNav() {
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ─── HERO SLIDESHOW ───
 let currentSlide = 0;
 const slides = document.querySelectorAll('.slide');
 const dots = document.querySelectorAll('.slide-dot');
-
 function goToSlide(index) {
   slides[currentSlide].classList.remove('active');
   dots[currentSlide].classList.remove('active');
@@ -1636,15 +1305,11 @@ function goToSlide(index) {
   slides[currentSlide].classList.add('active');
   dots[currentSlide].classList.add('active');
 }
-
-setInterval(() => {
-  goToSlide((currentSlide + 1) % slides.length);
-}, 5000);
+setInterval(() => goToSlide((currentSlide + 1) % slides.length), 5000);
 
 // ─── HERO CHANGING TEXT ───
 const texts = document.querySelectorAll('.hero-changing-text');
 let currentText = 0;
-
 setInterval(() => {
   texts[currentText].classList.remove('visible');
   texts[currentText].classList.add('exit');
@@ -1670,7 +1335,7 @@ const observer = new IntersectionObserver((entries) => {
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.1 });
 revealEls.forEach(el => observer.observe(el));
 
 // ─── FAQ TOGGLE ───
@@ -1681,23 +1346,51 @@ function toggleFaq(el) {
   if (!isOpen) item.classList.add('open');
 }
 
-// ─── REVIEW CAROUSEL ───
-let revIndex = 0;
-function shiftReview(dir) {
-  const track = document.getElementById('reviewsTrack');
-  const cards = track.querySelectorAll('.review-card');
-  const visibleCount = window.innerWidth < 900 ? 1 : 3;
-  const maxIndex = cards.length - visibleCount;
-  revIndex = Math.max(0, Math.min(maxIndex, revIndex + dir));
-  const cardWidth = cards[0].offsetWidth + 24;
-  track.style.transform = `translateX(-${revIndex * cardWidth}px)`;
+// ─── FLEET FILTER ───
+function filterFleet(cat, btn) {
+  // Update active button
+  document.querySelectorAll('.fleet-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  // Show/hide cards
+  document.querySelectorAll('.fleet-card-new').forEach(card => {
+    const matches = cat === 'all' || card.dataset.cat === cat;
+    card.classList.toggle('visible', matches);
+  });
 }
 
-// ─── CONTACT FORM ───
+// ─── CONTACT FORM → WHATSAPP ───
 function handleSubmit() {
+  const name    = document.getElementById('f-name').value.trim();
+  const phone   = document.getElementById('f-phone').value.trim();
+  const pickup  = document.getElementById('f-pickup').value.trim();
+  const drop    = document.getElementById('f-drop').value.trim();
+  const date    = document.getElementById('f-date').value;
+  const vehicle = document.getElementById('f-vehicle').value;
+  const notes   = document.getElementById('f-notes').value.trim();
+
+  if (!name || !phone || !pickup || !drop || !date || !vehicle) {
+    alert('Please fill in all required fields before submitting.');
+    return;
+  }
+
+  const message =
+`🚗 *New Booking Request — MamtaTravels*
+
+👤 *Name:* ${name}
+📞 *Phone:* ${phone}
+📍 *Pickup:* ${pickup}
+🏁 *Drop:* ${drop}
+📅 *Date:* ${date}
+🚘 *Vehicle:* ${vehicle}
+📝 *Notes:* ${notes || 'None'}`;
+
+  const yourNumber = "918979944166";
+  const url = `https://wa.me/${yourNumber}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+
   const btn = document.querySelector('.form-submit');
-  btn.textContent = '✓ Request Sent! We\'ll call you shortly.';
-  btn.style.background = '#3a7d44';
+  btn.textContent = '✓ Opening WhatsApp…';
+  btn.style.background = '#25D366';
   btn.style.color = '#fff';
   setTimeout(() => {
     btn.textContent = 'Request a Quote →';
