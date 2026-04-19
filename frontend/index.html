@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17372426026"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-17372426026');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MamtaTravels</title>
@@ -134,7 +142,7 @@
   .slide {
     position: absolute; inset: 0;
     background-size: cover; background-position: center;
-    opacity: 0; transition: opacity 1.2s ease-in-out;
+    opacity: 0; transition: opacity 1.5s ease-in-out;
   }
   .slide.active { opacity: 1; }
   .slide::after {
@@ -144,7 +152,10 @@
   .slide-1 { background-image: url('./images/3.jpeg'); }
   .slide-2 { background-image: url('./images/2.jpeg'); }
   .slide-3 { background-image: url('./images/5.jpeg'); }
-  .slide-4 { background-image: url('./images/4.jpeg'); }
+  .slide-7 { background-image: url('./images/4.jpeg'); }
+  .slide-6{ background-image: url('./images/slide5.png'); }
+  .slide-4 { background-image: url('./images/slide6.png'); }
+  .slide-5 { background-image: url('./images/slide4.png'); }
   .hero-content {
     position: relative; z-index: 10; height: 100%;
     display: flex; flex-direction: column; justify-content: center;
@@ -701,6 +712,9 @@
     <div class="slide slide-2"></div>
     <div class="slide slide-3"></div>
     <div class="slide slide-4"></div>
+    <div class="slide slide-5"></div>
+    <div class="slide slide-6"></div>
+    <div class="slide slide-7"></div>
   </div>
   <div class="hero-content">
     <div class="hero-tag">Premium Travel Experience</div>
@@ -721,6 +735,9 @@
     <div class="slide-dot" onclick="goToSlide(1)"></div>
     <div class="slide-dot" onclick="goToSlide(2)"></div>
     <div class="slide-dot" onclick="goToSlide(3)"></div>
+    <div class="slide-dot" onclick="goToSlide(4)"></div>
+    <div class="slide-dot" onclick="goToSlide(5)"></div>
+    <div class="slide-dot" onclick="goToSlide(6)"></div>
   </div>
 </section>
 
@@ -1149,7 +1166,7 @@
         <div class="ci-icon">📞</div>
         <div>
           <div class="ci-label">Phone & WhatsApp</div>
-          <div class="ci-value">+91 8979944166</div>
+          <div class="ci-value">+91 8979741166</div>
           <div class="ci-sub">Available 24/7 for bookings and support</div>
         </div>
       </div>
@@ -1384,7 +1401,7 @@ function handleSubmit() {
 🚘 *Vehicle:* ${vehicle}
 📝 *Notes:* ${notes || 'None'}`;
 
-  const yourNumber = "918979944166";
+  const yourNumber = "918979741166";
   const url = `https://wa.me/${yourNumber}?text=${encodeURIComponent(message)}`;
   window.open(url, '_blank');
 
@@ -1400,4 +1417,5 @@ function handleSubmit() {
 }
 </script>
 </body>
+
 </html>
