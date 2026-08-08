@@ -5,9 +5,19 @@
   <meta charset="utf-8">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   <meta name="description"
-    content="Book reliable taxi services in Agra with MamtaTravels. Airport transfers, outstation trips, sightseeing tours, luxury cars, and 24/7 support.">
+    content="Book Agra taxi services for airport transfers, outstation trips, sightseeing tours, and reliable 24/7 chauffeur travel.">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>MamtaTravels – Premium Taxi Services in Agra</title>
+  <meta name="keywords"
+    content="Agra Taxi Service, Airport Transfer Agra, Outstation Cab Agra, Agra Sightseeing Taxi, Premium Taxi Agra">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Premium Taxi Services in Agra | Airport Transfers & Outstation Cabs">
+  <meta property="og:description"
+    content="Reliable taxi services in Agra with airport transfers, sightseeing tours, corporate travel, outstation trips, and 24/7 support.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:url" content="https://mamtatravels.com/premium-taxi-services-agra">
+  <meta property="og:site_name" content="MamtaTravels">
+  <meta property="og:image" content="https://mamtatravels.com/images/premium-taxi-service-agra.jpg">
+  <title>MamtaTravels | Agra Taxi & Airport Transfer Service</title>
 
   <!-- Google tag -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17372426026"></script>
@@ -17,6 +27,31 @@
     gtag('js', new Date());
     gtag('config', 'AW-17372426026');
   </script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"TravelAgency",
+  "name":"MamtaTravels",
+  "url":"https://mamtatravels.com/",
+  "logo":"https://mamtatravels.com/images/logo.png",
+  "telephone":"+918979741166",
+  "email":"mamtatravels1234@gmail.com",
+  "address":{
+    "@type":"PostalAddress",
+    "streetAddress":"56 MIG, Shaheed Nagar",
+    "addressLocality":"Agra",
+    "addressRegion":"Uttar Pradesh",
+    "postalCode":"282001",
+    "addressCountry":"IN"
+  },
+  "sameAs":[
+    "https://facebook.com/yourpage",
+    "https://instagram.com/yourpage",
+    "https://linkedin.com/company/yourpage"
+  ]
+}
+</script>
 
   <!-- Fonts -->
   <link
@@ -29,6 +64,9 @@
   <!-- AOS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
 
+<link rel="canonical" href="https://www.mamtatravels.com/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <style>
     :root {
       --gold: #C9A84C;
@@ -258,6 +296,60 @@
         font-weight: 700; font-size: 15px; letter-spacing: 0.08em;
         text-decoration: none; text-transform: uppercase;
       } */
+    #offerPopup {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #offerPopup .popup-inner {
+      position: relative;
+      max-width: 560px;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    #offerPopup img {
+      width: 98%;
+      display: block;
+    }
+
+    #offerPopup .popup-close {
+      position: absolute;
+      top: 46px;
+      right: 32px;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    #offerPopup .popup-book {
+      display: block;
+      text-align: center;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
 
     /* ── HERO SLIDESHOW ── */
     #hero {
@@ -1090,6 +1182,14 @@
     <a href="#booking" onclick="document.getElementById('offerPopup').style.display='none'" class="popup-book">Book Now !!</a>
   </div>
 </div> -->
+  <div id="offerPopup">
+    <div class="popup-inner">
+      <img src="./images/Screenshot 2026-05-09 23591.png" alt="Special Offer">
+      <button class="popup-close" onclick="document.getElementById('offerPopup').style.display='none'">✕</button>
+      <a href="#booking" onclick="document.getElementById('offerPopup').style.display='none'" class="popup-book">Book
+        Now !!</a>
+    </div>
+  </div>
 
   <!-- MOBILE NAV DRAWER -->
   <div class="mobile-nav-drawer" id="mobileDrawer">
@@ -1097,6 +1197,7 @@
     <a href="./About.html" onclick="closeMobileNav()">About Us </a>
     <a href="./Fleet.html" onclick="closeMobileNav()">Our Fleet </a>
     <a href="./Service.html" onclick="closeMobileNav()">Itineraries</a>
+    <a href="#services" onclick="closeMobileNav()">Services</a>
     <a href="#safety" onclick="closeMobileNav()">Safety</a>
     <a href="#fleet" onclick="closeMobileNav()">Fleet</a>
     <a href="#faq" onclick="closeMobileNav()">FAQ</a>
@@ -1140,6 +1241,7 @@
                 <li><a href="./About.html">About Us</a></li>
                 <li><a href="./Fleet.html">Our Fleet</a></li>
                 <li><a href="./Service.html">Itineraries</a></li>
+                <li><a href="#services">Services</a></li>
                 <li><a href="#safety">Safety</a></li>
                 <li><a href="#fleet">Fleet</a></li>
                 <li><a href="#faq">FAQ</a></li>
@@ -1170,6 +1272,11 @@
       <div class="hero-tag">Premium Travel Experience</div>
       <h1 class="hero-title">Journey Beyond<br><em>Expectations</em></h1>
       <div class="hero-text-container">
+    <h1 style="
+    color: white;
+">Premium Taxi Services in Agra</h1>
+      <div class="hero-text-container">
+
         <p class="hero-changing-text visible" id="ht-0">World-class chauffeurs, immaculate vehicles — every ride crafted
           for you.</p>
         <p class="hero-changing-text" id="ht-1">From airport transfers to cross-country escapes, we arrive on time,
@@ -1209,6 +1316,8 @@
                   Premium Taxi Services · Agra</p>
                 <h1 class="heading">Journey Beyond <em style="color:var(--gold); font-style:italic;">Expectations</em>
                 </h1>
+                <h2 class="heading">Journey Beyond <em style="color:var(--gold); font-style:italic;">Expectations</em>
+                </h2>
               </div>
             </div>
             <div class="col-lg-4 col-md-5">
