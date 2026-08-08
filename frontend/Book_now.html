@@ -129,6 +129,19 @@
 
       @media (max-width: 768px) {
         .tripex-tour-pricing-box { padding: 20px; }
+        .tripex-tour-pricing-box { max-width: 100%; margin: 0 16px; }
+        .input-group { flex-direction: column; align-items: stretch; gap: 12px; }
+        .input-group .form-control,
+        .input-group .form-select,
+        .tripex-tour-pricing-box textarea {
+          width: 100%;
+          border-radius: 4px;
+        }
+        .input-group-text {
+          width: auto;
+          align-self: flex-start;
+        }
+        .theme-btn { width: 100%; }
       }
     </style>
 </head>
