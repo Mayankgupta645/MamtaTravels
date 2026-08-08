@@ -518,6 +518,16 @@
         margin-left: 6px; transition: all 0.2s;
       }
       .copyright-social a:hover { border-color: var(--gold); color: var(--gold); }
+      @media (max-width: 992px) {
+        .container,
+        .container-fluid {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        .hero-content { padding: 0 18px; }
+        .fleet-grid { grid-template-columns: 1fr; gap: 20px; }
+        .brand-logo img { height: 34px; }
+      }
       @media (max-width: 768px) {
         .tour-gallery-slider { grid-template-columns: 1fr 1fr; height: 280px; }
         .tripex-include-excluded-box { grid-template-columns: 1fr; }
@@ -535,6 +545,7 @@
         .tripex-review-form-area { padding: 24px; }
       }
       @media (max-width: 480px) {
+        .hero-content { padding: 0 14px; }
         .tour-gallery-slider { grid-template-columns: 1fr; height: 240px; }
         .tour-gallery-slider .tripex-image:nth-child(n+2) { display: none; }
       }
