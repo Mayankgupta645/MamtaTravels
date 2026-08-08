@@ -100,59 +100,127 @@
       .top-text p a { color: var(--gold); text-decoration: none; }
 
       .header-navigation {
-        background: var(--dark2);
+        background: rgba(20, 20, 20, 0.98);
         padding: 0;
         border-bottom: 1px solid rgba(201,168,76,0.15);
         position: sticky; top: 0; z-index: 999;
+        backdrop-filter: blur(10px);
       }
       .nav-inner-menu { padding: 16px 0; }
       .primary-menu {
         display: flex; align-items: center; justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
       }
-      .brand-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-      .logo-text {
-        font-family: 'Playfair Display', serif;
-        font-size: 22px; font-weight: 700; color: var(--white);
-      }
+      .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo img {
+            height: 42px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .logo-text span {
+            color: var(--gold);
+        }
       .logo-text span { color: var(--gold); }
-      .main-menu { display: flex; list-style: none; gap: 30px; margin: 0; padding: 0; }
-      .main-menu li a {
-        color: rgba(232,228,220,0.7); text-decoration: none;
-        font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase;
-        transition: color 0.2s;
+      .main-menu {
+        display: flex; list-style: none; gap: 26px; margin: 0; padding: 0;
+        align-items: center;
       }
-      .main-menu li a:hover { color: var(--gold); }
+      .main-menu li { white-space: nowrap; }
+      .main-menu li a {
+        position: relative;
+        color: rgba(232,228,220,0.78); text-decoration: none;
+        font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase;
+        transition: color 0.25s ease;
+      }
+      .main-menu li a::after {
+        content: '';
+        position: absolute;
+        left: 0; bottom: -6px;
+        width: 0; height: 2px;
+        background: var(--gold);
+        transition: width 0.25s ease;
+      }
+      .main-menu li a:hover,
+      .main-menu li a.active { color: var(--gold); }
+      .main-menu li a:hover::after,
+      .main-menu li a.active::after { width: 100%; }
       .theme-btn {
         background: var(--gold); color: var(--dark);
-        padding: 10px 24px; border-radius: 2px; text-decoration: none;
-        font-weight: 600; font-size: 14px; transition: background 0.2s;
+        padding: 11px 24px; border-radius: 4px; text-decoration: none;
+        font-weight: 600; font-size: 14px; transition: background 0.25s ease, transform 0.25s ease;
         display: inline-flex; align-items: center; gap: 8px;
         border: none; cursor: pointer;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
       }
-      .theme-btn:hover { background: var(--gold-light); color: var(--dark); }
+      .theme-btn:hover {
+        background: var(--gold-light); color: var(--dark);
+        transform: translateY(-1px);
+      }
       .navbar-toggler-custom {
         display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
       }
       .navbar-toggler-custom span {
-        display: block; width: 24px; height: 2px;
+        display: block; width: 26px; height: 2px;
         background: var(--white); border-radius: 2px; transition: all 0.3s;
       }
       .mobile-nav-drawer {
         display: none; position: fixed;
-        top: 0; left: 0; right: 0; bottom: 0;
-        background: rgba(13,13,13,0.97); backdrop-filter: blur(20px);
+        inset: 0;
+        background: rgba(13,13,13,0.96); backdrop-filter: blur(18px);
         z-index: 9998; flex-direction: column;
-        align-items: center; justify-content: center; gap: 28px;
+        align-items: center; justify-content: flex-start; gap: 28px;
+        padding: 110px 24px 24px;
       }
       .mobile-nav-drawer.open { display: flex; }
       .mobile-nav-drawer a {
         color: var(--white); text-decoration: none;
-        font-size: 20px; font-weight: 500; transition: color 0.2s;
+        font-size: 20px; font-weight: 600; transition: color 0.2s;
+        padding: 14px 18px; width: 100%; max-width: 320px;
+        border-radius: 10px;
+        text-align: center;
       }
-      .mobile-nav-drawer a:hover { color: var(--gold); }
+      .mobile-nav-drawer a:hover { color: var(--gold); background: rgba(255,255,255,0.05); }
       .drawer-close {
         position: absolute; top: 24px; right: 24px;
         font-size: 28px; color: var(--white); cursor: pointer;
+      }
+      @media (max-width: 992px) {
+        .nav-inner-menu { padding: 14px 0; }
+        .primary-menu { gap: 14px; }
+        .logo-text { font-size: 20px; }
+        .main-menu { gap: 20px; }
+        .theme-btn { padding: 10px 20px; }
+      }
+      @media (max-width: 860px) {
+        .main-menu { gap: 18px; }
+      }
+      @media (max-width: 768px) {
+        .main-menu { display: none; }
+        .navbar-toggler-custom { display: flex; }
+        .brand-logo { flex: 1; min-width: 0; }
+        .primary-menu { align-items: center; justify-content: space-between; }
+        .mobile-nav-drawer { justify-content: flex-start; padding-top: 110px; }
+      }
+      @media (max-width: 600px) {
+        .nav-inner-menu { padding: 12px 0; }
+        .logo-text { font-size: 18px; }
+        .navbar-toggler-custom { padding: 6px; }
+        .mobile-nav-drawer { padding: 100px 18px 18px; }
+        .mobile-nav-drawer a { font-size: 18px; max-width: 100%; }
       }
 
      /* hero SLIDESHOW ── */
@@ -553,67 +621,157 @@
 </head>
 <body>
   <!-- MOBILE NAV DRAWER -->
-<div class="mobile-nav-drawer" id="mobileDrawer">
-  <span class="drawer-close" onclick="closeMobileNav()">✕</span>
-  <a href="./index.html" onclick="closeMobileNav()">Home </a>
-  <a href="./About.html" onclick="closeMobileNav()">About Us </a>
-  <a href="./Service.html" onclick="closeMobileNav()">Itineraries</a>
-  <a href="#safety" onclick="closeMobileNav()">Safety</a>
-  <a href="#fleet" onclick="closeMobileNav()">Fleet</a>
-  <a href="#faq" onclick="closeMobileNav()">FAQ</a>
-  <a href="./Book_now.html" onclick="closeMobileNav()" class="theme-btn">Book Now <i class="fas fa-arrow-right"></i></a>
-</div>
+
 
 <!-- HEADER TOP BAR -->
-<div class="header-top-bar">
-  <div class="container-fluid">
-    <div class="row align-items-center">
-      <div class="col-lg-6">
-        <div class="top-left">
-          <span><i class="fas fa-phone"></i><a href="tel:+918979741166">+91 8979741166</a></span>
-          <span><i class="fas fa-envelope"></i><a href="mailto:mamtatravels1234@gmail.com">mamtatravels1234@gmail.com</a></span>
-        </div>
-      </div>
-      <div class="col-lg-6">
-        <div class="top-text">
-          <p>Premium taxi services in Agra — GPS tracked, insured, 24/7. <a href="./Book_now.html">Book Your Ride <i class="fas fa-arrow-right"></i></a></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+
 
 <!-- HEADER NAVIGATION -->
-<header>
-  <div class="header-navigation">
-    <div class="container-fluid">
-      <div class="nav-inner-menu">
-        <div class="primary-menu">
-          <a href="#" class="brand-logo">
-            <img src="./images/logo.webp" alt="MamtaTravels Logo" style="height:36px;" onerror="this.style.display='none'">
-            <span class="logo-text">Mamta<span>Travels</span></span>
-          </a>
 
-          <nav>
-            <ul class="main-menu">
-                 <li><a href="./index.html">Home</a></li>
-              <li><a href="./About.html">About Us</a></li>
-              <li><a href="./Service.html">Itineraries</a></li>
-              <li><a href="#safety">Safety</a></li>
-              <li><a href="#faq">FAQ</a></li>
-            </ul>
-          </nav>
-          <div style="display:flex; align-items:center; gap:12px;">
-            <a href="./Book_now.html" class="theme-btn d-none d-md-inline-flex">Book Now <i class="fas fa-arrow-right"></i></a>
-            <div class="navbar-toggler-custom" id="navToggle" onclick="openMobileNav()">
-              <span></span><span></span><span></span>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="mobile-nav-drawer" id="mobileDrawer">
+
+        <span class="drawer-close" onclick="closeMobileNav()">✕</span>
+
+        <a href="./index.html" onclick="closeMobileNav()">Home</a>
+
+        <a href="./About.html" onclick="closeMobileNav()">About Us</a>
+
+        <a href="./Fleet.html" onclick="closeMobileNav()">Our Fleet</a>
+
+        <a href="./Service.html" onclick="closeMobileNav()">Itineraries</a>
+
+        <a href="./Service.html" onclick="closeMobileNav()">Safety</a>
+
+        <a href="#faq" onclick="closeMobileNav()">FAQ</a>
+
+        <a href="./Book_now.html"
+            onclick="closeMobileNav()"
+            class="theme-btn">
+
+            Book Now
+            <i class="fas fa-arrow-right"></i>
+
+        </a>
+
     </div>
-  </div>
-</header>
+
+
+    <!-- =========================================================
+         HEADER
+    ========================================================= -->
+
+    <header>
+
+        <div class="header-navigation">
+
+            <div class="container">
+
+                <div class="nav-inner-menu">
+
+                    <div class="primary-menu">
+
+
+                        <!-- LOGO -->
+
+                        <a href="./index.html" class="brand-logo">
+
+                            <img
+                                src="./images/logo.webp"
+                                alt="Mamta Travels Logo"
+                                onerror="this.style.display='none'">
+
+                            <span class="logo-text">
+                                Mamta<span>Travels</span>
+                            </span>
+
+                        </a>
+
+
+                        <!-- DESKTOP MENU -->
+
+                        <nav>
+
+                            <ul class="main-menu">
+
+                                <li>
+                                    <a href="./index.html">
+                                        Home
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="./About.html">
+                                        About Us
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="./Fleet.html">
+                                        Our Fleet
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="./Service.html"
+                                        class="active">
+                                        Itineraries
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="./Service.html">
+                                        Safety
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#faq">
+                                        FAQ
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </nav>
+
+
+                        <!-- RIGHT SIDE -->
+
+                        <div class="d-flex align-items-center gap-2">
+
+                            <a
+                                href="./Book_now.html"
+                                class="theme-btn d-none d-md-inline-flex">
+
+                                Book Now
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+
+                            <div
+                                class="navbar-toggler-custom"
+                                onclick="openMobileNav()">
+
+                                <span></span>
+                                <span></span>
+                                <span></span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
 
     <div class="tab-pane fade" id="fleet-tab">
                   <div class="tripex-content-wrapper fleet-showcase">
