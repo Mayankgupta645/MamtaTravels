@@ -28,8 +28,6 @@
     gtag('config', 'AW-17372426026');
   </script>
 
-  
-  
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -65,6 +63,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
   <!-- AOS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
 <link rel="canonical" href="https://www.mamtatravels.com/">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -274,6 +273,29 @@
     }
 
     /* ── OFFER POPUP ── */
+    /* #offerPopup {
+        position: fixed; inset: 0; z-index: 9999;
+        background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+        display: flex; align-items: center; justify-content: center; padding: 20px;
+      }
+      #offerPopup .popup-inner {
+        position: relative; max-width: 560px; width: 100%; border-radius: 8px;
+        overflow: hidden; box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+      }
+      #offerPopup img { width: 98%; display: block; }
+      #offerPopup .popup-close {
+        position: absolute; top: 46px; right: 32px;
+        background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.3);
+        color: #fff; width: 36px; height: 36px; border-radius: 50%;
+        font-size: 18px; cursor: pointer; line-height: 1;
+      }
+      #offerPopup .popup-book {
+        display: block; text-align: center;
+        background: var(--gold); color: var(--dark);
+        padding: 16px; font-family: 'DM Sans', sans-serif;
+        font-weight: 700; font-size: 15px; letter-spacing: 0.08em;
+        text-decoration: none; text-transform: uppercase;
+      } */
     #offerPopup {
       position: fixed;
       inset: 0;
@@ -1153,6 +1175,13 @@
 <body>
 
   <!-- OFFER POPUP -->
+  <!-- <div id="offerPopup">
+  <div class="popup-inner">
+    <img src="./images/Screenshot 2026-05-09 23591.png" alt="Special Offer">
+    <button class="popup-close" onclick="document.getElementById('offerPopup').style.display='none'">✕</button>
+    <a href="#booking" onclick="document.getElementById('offerPopup').style.display='none'" class="popup-book">Book Now !!</a>
+  </div>
+</div> -->
   <div id="offerPopup">
     <div class="popup-inner">
       <img src="./images/Screenshot 2026-05-09 23591.png" alt="Special Offer">
@@ -1165,6 +1194,9 @@
   <!-- MOBILE NAV DRAWER -->
   <div class="mobile-nav-drawer" id="mobileDrawer">
     <span class="drawer-close" onclick="closeMobileNav()">✕</span>
+    <a href="./About.html" onclick="closeMobileNav()">About Us </a>
+    <a href="./Fleet.html" onclick="closeMobileNav()">Our Fleet </a>
+    <a href="./Service.html" onclick="closeMobileNav()">Itineraries</a>
     <a href="#services" onclick="closeMobileNav()">Services</a>
     <a href="#safety" onclick="closeMobileNav()">Safety</a>
     <a href="#fleet" onclick="closeMobileNav()">Fleet</a>
@@ -1206,6 +1238,9 @@
             </a>
             <nav>
               <ul class="main-menu">
+                <li><a href="./About.html">About Us</a></li>
+                <li><a href="./Fleet.html">Our Fleet</a></li>
+                <li><a href="./Service.html">Itineraries</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#safety">Safety</a></li>
                 <li><a href="#fleet">Fleet</a></li>
@@ -1235,6 +1270,8 @@
     </div>
     <div class="hero-content">
       <div class="hero-tag">Premium Travel Experience</div>
+      <h1 class="hero-title">Journey Beyond<br><em>Expectations</em></h1>
+      <div class="hero-text-container">
     <h1 style="
     color: white;
 ">Premium Taxi Services in Agra</h1>
@@ -1277,6 +1314,8 @@
                 <p
                   style="color:var(--gold); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; margin-bottom:8px;">
                   Premium Taxi Services · Agra</p>
+                <h1 class="heading">Journey Beyond <em style="color:var(--gold); font-style:italic;">Expectations</em>
+                </h1>
                 <h2 class="heading">Journey Beyond <em style="color:var(--gold); font-style:italic;">Expectations</em>
                 </h2>
               </div>
