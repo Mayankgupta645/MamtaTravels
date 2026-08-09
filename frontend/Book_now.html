@@ -143,12 +143,139 @@
         }
         .theme-btn { width: 100%; }
       }
+      /* ================================
+   BRANDS SECTION
+================================ */
+
+.brands-section {
+    width: 100%;
+    padding: 60px 0;
+    background: #fff;
+    text-align: center;
+    overflow: hidden;
+}
+
+.brands-section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 40px;
+}
+
+
+/* ================================
+   SLIDER
+================================ */
+
+.brands-slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+
+/* Moving track */
+
+.brands-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 80px;
+
+    animation: brandSlide 15s linear infinite;
+}
+
+
+/* Individual logo */
+
+.brand {
+    width: 160px;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+
+/* Logo */
+
+.brand img {
+    width: 120px;
+    height: 60px;
+
+    object-fit: contain;
+
+    filter: grayscale(100%);
+    opacity: 0.7;
+
+    transition: all 0.3s ease;
+}
+
+
+/* Hover effect */
+
+.brand img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+
+/* ================================
+   ANIMATION
+================================ */
+
+@keyframes brandSlide {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 768px) {
+
+    .brands-section {
+        padding: 40px 0;
+    }
+
+    .brands-section h2 {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    .brands-track {
+        gap: 40px;
+        animation-duration: 12s;
+    }
+
+    .brand {
+        width: 130px;
+    }
+
+    .brand img {
+        width: 100px;
+        height: 50px;
+    }
+}
     </style>
 </head>
 <body>
      <div class="col-xl-4 col-lg-8 order-1 order-xl-2 mt-4 mt-xl-0" id="booking">
           <div class="tripex-tour-pricing-box mb-30" data-aos="fade-up" data-aos-duration="800">
-                <h1 class="text-center">Book Your Ride</h1>
+                <h1 style="color: gold;">Book Your Ride</h1>
 
               <div class="form-group mb-3">
                 <div class="input-group">
@@ -164,7 +291,7 @@
                 </div>
               </div>
 
-              <div class="form-group mb-3">
+              <!-- <div class="form-group mb-3">
                 <div class="input-group">
                   <input type="text" id="f-pickup" class="form-control" placeholder="Pickup Location" required>
                   <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
@@ -176,7 +303,7 @@
                   <input type="text" id="f-drop" class="form-control" placeholder="Drop Location" required>
                   <span class="input-group-text"><i class="fas fa-flag-checkered"></i></span>
                 </div>
-              </div>
+              </div> -->
 
               <div class="form-group mb-3">
                 <div class="input-group">
@@ -198,6 +325,21 @@
                   </select>
                 </div>
               </div>
+
+              <div class="form-group mb-3">
+                  <div class="input-group">
+                    <select id="f-trip" class="form-select" required>
+                      <option value="">Select Trips</option>
+                      <option>Same Day Delhi – Agra – Delhi Tour by Road</option>
+                      <option>Golden Triangle Tour: Delhi – Agra – Jaipur</option>
+                      <option>Private Guided Sunrise Visit – Taj Mahal</option>
+                      <option>Ayodhya Luxury City Tour – For Guests</option>
+                      <option>Varanasi City Tour – 3 Days / 2 Nights</option>
+                      <option>Delhi – Agra – Delhi Overnight Tour (1N / 2D)</option>
+                      <option>Customize Trips</option>
+                    </select>
+                  </div>
+                </div>
 
               <div class="form-group mb-3">
                 <div class="input-group">
@@ -229,6 +371,63 @@
           </div>
 
         </div>
+        <section class="brands-section">
+    <h2>Our Esteemed Clients</h2>
+
+    <div class="brands-slider">
+        <div class="brands-track">
+
+            <!-- Original logos -->
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/airbnb.png" alt="Airbnb">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/Tripadvisor.png" alt="Tripadvisor">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/makemytrip.png" alt="MakeMyTrip">
+            </div>
+
+            <!-- Duplicate logos for seamless loop -->
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/airbnb.png" alt="Airbnb">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/Tripadvisor.png" alt="Tripadvisor">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/makemytrip.png" alt="MakeMyTrip">
+            </div>
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/airbnb.png" alt="Airbnb">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/Tripadvisor.png" alt="Tripadvisor">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/makemytrip.png" alt="MakeMyTrip">
+            </div>
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/airbnb.png" alt="Airbnb">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/Tripadvisor.png" alt="Tripadvisor">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/makemytrip.png" alt="MakeMyTrip">
+            </div>
+
+        </div>
+    </div>
+</section>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 <script>
@@ -237,19 +436,18 @@
   function handleSubmit() {
     const name    = document.getElementById('f-name').value.trim();
     const phone   = document.getElementById('f-phone').value.trim();
-    const pickup  = document.getElementById('f-pickup').value.trim();
-    const drop    = document.getElementById('f-drop').value.trim();
     const date    = document.getElementById('f-date').value;
     const vehicle = document.getElementById('f-vehicle').value;
+    const Trip    = document.getElementById('f-trip').value;
     const notes   = document.getElementById('f-notes').value.trim();
 
-    if (!name || !phone || !pickup || !drop || !date || !vehicle) {
+    if (!name || !phone  || !date || !vehicle || !Trip) {
       alert('Please fill all required fields.');
       return;
     }
 
     const message =
-`🚗 *New Booking Request — MamtaTravels*\n\n👤 *Name:* ${name}\n📞 *Phone:* ${phone}\n📍 *Pickup:* ${pickup}\n🏁 *Drop:* ${drop}\n📅 *Date:* ${date}\n🚘 *Vehicle:* ${vehicle}\n📝 *Notes:* ${notes || 'None'}`;
+`🚗 *New Booking Request — MamtaTravels*\n\n👤 *Name:* ${name}\n📞 *Phone:* ${phone}\n📍 *Date:* ${date}\n🚘 *Vehicle:* ${vehicle}\n #  *Trips:* ${Trip}\n📝 *Notes:* ${notes || 'None'}`;
 
     window.open(`https://wa.me/918979741166?text=${encodeURIComponent(message)}`, '_blank');
   }

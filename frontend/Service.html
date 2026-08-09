@@ -1272,6 +1272,133 @@
             }
 
         }
+           /* ================================
+   BRANDS SECTION
+================================ */
+
+.brands-section {
+    width: 100%;
+    padding: 60px 0;
+    background: #fff;
+    text-align: center;
+    overflow: hidden;
+}
+
+.brands-section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 40px;
+}
+
+
+/* ================================
+   SLIDER
+================================ */
+
+.brands-slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+
+/* Moving track */
+
+.brands-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 80px;
+
+    animation: brandSlide 15s linear infinite;
+}
+
+
+/* Individual logo */
+
+.brand {
+    width: 160px;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+
+/* Logo */
+
+.brand img {
+    width: 120px;
+    height: 60px;
+
+    object-fit: contain;
+
+    filter: grayscale(100%);
+    opacity: 0.7;
+
+    transition: all 0.3s ease;
+}
+
+
+/* Hover effect */
+
+.brand img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+
+/* ================================
+   ANIMATION
+================================ */
+
+@keyframes brandSlide {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 768px) {
+
+    .brands-section {
+        padding: 40px 0;
+    }
+
+    .brands-section h2 {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    .brands-track {
+        gap: 40px;
+        animation-duration: 12s;
+    }
+
+    .brand {
+        width: 130px;
+    }
+
+    .brand img {
+        width: 100px;
+        height: 50px;
+    }
+}
 
     </style>
 
@@ -2773,7 +2900,63 @@
 
     </section>
 
+ <section class="brands-section">
+    <h2>Trusted by Leading Brands</h2>
 
+    <div class="brands-slider">
+        <div class="brands-track">
+
+            <!-- Original logos -->
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/airbnb.png" alt="Airbnb">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/Tripadvisor.png" alt="Tripadvisor">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/makemytrip.png" alt="MakeMyTrip">
+            </div>
+
+            <!-- Duplicate logos for seamless loop -->
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/airbnb.png" alt="Airbnb">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/Tripadvisor.png" alt="Tripadvisor">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/makemytrip.png" alt="MakeMyTrip">
+            </div>
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/airbnb.png" alt="Airbnb">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/Tripadvisor.png" alt="Tripadvisor">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/makemytrip.png" alt="MakeMyTrip">
+            </div>
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/airbnb.png" alt="Airbnb">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/Tripadvisor.png" alt="Tripadvisor">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/makemytrip.png" alt="MakeMyTrip">
+            </div>
+
+        </div>
+    </div>
+</section>
 
     <!-- =========================================================
          FAQ
