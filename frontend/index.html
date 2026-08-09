@@ -1191,6 +1191,133 @@
       .hero-tag { font-size: 12px; }
       .slide-indicators { bottom: 20px; }
     }
+    /* ================================
+   BRANDS SECTION
+================================ */
+
+.brands-section {
+    width: 100%;
+    padding: 60px 0;
+    background: #fff;
+    text-align: center;
+    overflow: hidden;
+}
+
+.brands-section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 40px;
+}
+
+
+/* ================================
+   SLIDER
+================================ */
+
+.brands-slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+
+/* Moving track */
+
+.brands-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 80px;
+
+    animation: brandSlide 15s linear infinite;
+}
+
+
+/* Individual logo */
+
+.brand {
+    width: 160px;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+
+/* Logo */
+
+.brand img {
+    width: 120px;
+    height: 60px;
+
+    object-fit: contain;
+
+    filter: grayscale(100%);
+    opacity: 0.7;
+
+    transition: all 0.3s ease;
+}
+
+
+/* Hover effect */
+
+.brand img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+
+/* ================================
+   ANIMATION
+================================ */
+
+@keyframes brandSlide {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 768px) {
+
+    .brands-section {
+        padding: 40px 0;
+    }
+
+    .brands-section h2 {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    .brands-track {
+        gap: 40px;
+        animation-duration: 12s;
+    }
+
+    .brand {
+        width: 130px;
+    }
+
+    .brand img {
+        width: 100px;
+        height: 50px;
+    }
+}
   </style>
   <meta name="google-site-verification" content="pZFI9hmluKFGs-p7xL7esVr7cZHid0Oi7DoG59p8Wfs" />
 </head>
@@ -1424,25 +1551,26 @@
                 <div class="tripex-details-tabs mb-30">
                   <ul class="nav nav-tabs">
                     <li>
+                      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#fleet-tab">
+                        <i class="fas fa-map-marked-alt"></i>Exclusive Trips
+                      </button>
+                    </li>
+                    <li>
                       <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#services-tab">
                         <i class="fas fa-route me-1"></i>Our Services
                       </button>
                     </li>
-                    <li>
-                      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#fleet-tab">
-                        <i class="fas fa-car me-1"></i>Exclusive Trips
-                      </button>
-                    </li>
+                    
                   </ul>
                 </div>
 
                 <div class="tab-content">
 
                   <!-- SERVICES TAB -->
-                  <div class="tab-pane fade show active" id="services-tab">
+                  <div class="tab-pane fade " id="services-tab">
                     <div class="tripex-content-wrapper">
                       <div class="title-wrap">
-                        <h4><i class="fas fa-map-marked-alt"></i>Service Breakdown</h4>
+                        <h4><i class="fas fa-car me-1 "></i>Service Breakdown</h4>
                       </div>
                       <div class="accordion" id="servicesAccordion">
 
@@ -1559,7 +1687,7 @@
                   </div>
 
                   <!-- FLEET TAB -->
-                  <div class="tab-pane fade" id="fleet-tab">
+                  <div class="tab-pane fade show active" id="fleet-tab">
                     <div class="tripex-content-wrapper">
                       <div class="title-wrap">
                         <h4><i class="fas fa-car-side"></i>Trips</h4>
@@ -1696,6 +1824,44 @@
                 </div>
               </div>
 
+
+<!-- Brand logo slidshow -->
+ <section class="brands-section">
+    <h2>Trusted by Leading Brands</h2>
+
+    <div class="brands-slider">
+        <div class="brands-track">
+
+            <!-- Original logos -->
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/airbnb.png" alt="Airbnb">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/Tripadvisor.png" alt="Tripadvisor">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/makemytrip.png" alt="MakeMyTrip">
+            </div>
+
+            <!-- Duplicate logos for seamless loop -->
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/airbnb.png" alt="Airbnb">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/Tripadvisor.png" alt="Tripadvisor">
+            </div>
+
+            <div class="brand">
+                <img src="./images/vheer_bg_remover/makemytrip.png" alt="MakeMyTrip">
+            </div>
+
+        </div>
+    </div>
+</section>
+
               <!-- FAQ / REVIEW SECTION -->
               <div class="tripex-review-form-area" id="faq" data-aos="fade-up" data-aos-duration="1400">
                 <h2>Frequently Asked Questions</h2>
@@ -1819,6 +1985,20 @@
                       <option>Premium SUV — Fortuner</option>
                       <option>Group Van — Tempo Traveller (12 Seat)</option>
                       <option>Luxury Coach — Volvo 32-Seat</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group mb-3">
+                  <div class="input-group">
+                    <select id="f-trip" class="form-select" required>
+                      <option value="">Select Trips</option>
+                      <option>Same Day Delhi – Agra – Delhi Tour by Road</option>
+                      <option>Golden Triangle Tour: Delhi – Agra – Jaipur</option>
+                      <option>Private Guided Sunrise Visit – Taj Mahal</option>
+                      <option>Ayodhya Luxury City Tour – For Guests</option>
+                      <option>Varanasi City Tour – 3 Days / 2 Nights</option>
+                      <option>Delhi – Agra – Delhi Overnight Tour (1N / 2D)</option>
+                      <option>Customize Trips</option>
                     </select>
                   </div>
                 </div>
@@ -1972,11 +2152,11 @@
                   <div class="footer-content">
                     <h4 class="widget-title">Services</h4>
                     <ul>
-                      <li><a href="#services">Airport Transfers</a></li>
-                      <li><a href="#services">Outstation Trips</a></li>
-                      <li><a href="#services">Corporate Travel</a></li>
-                      <li><a href="#services">Wedding Fleet</a></li>
-                      <li><a href="#services">Sightseeing Tours</a></li>
+                      <li><a href="./Service.html">Airport Transfers</a></li>
+                      <li><a href="./Service.html">Outstation Trips</a></li>
+                      <li><a href="./Service.html">Corporate Travel</a></li>
+                      <li><a href="./Service.html">Wedding Fleet</a></li>
+                      <li><a href="./Service.html">Sightseeing Tours</a></li>
                     </ul>
                   </div>
                 </div>
@@ -1987,11 +2167,11 @@
                   <div class="footer-content">
                     <h4 class="widget-title">Popular Routes</h4>
                     <ul>
-                      <li><a href="#booking">Agra Sightseeing</a></li>
-                      <li><a href="#booking">Delhi to Agra</a></li>
-                      <li><a href="#booking">Golden Triangle</a></li>
-                      <li><a href="#booking">Delhi Airport Pickup</a></li>
-                      <li><a href="#booking">Rajasthan Tour</a></li>
+                      <li><a href="./Service.html">Agra Sightseeing</a></li>
+                      <li><a href="./Service.html">Delhi to Agra</a></li>
+                      <li><a href="./Service.html">Golden Triangle</a></li>
+                      <li><a href="./Service.html">Delhi Airport Pickup</a></li>
+                      <li><a href="./Service.html">Rajasthan Tour</a></li>
                     </ul>
                   </div>
                 </div>
@@ -2091,9 +2271,10 @@
       const drop = document.getElementById('f-drop').value.trim();
       const date = document.getElementById('f-date').value;
       const vehicle = document.getElementById('f-vehicle').value;
+      const Trip = document.getElementById('f-trip').value;
       const notes = document.getElementById('f-notes').value.trim();
 
-      if (!name || !phone || !pickup || !drop || !date || !vehicle) {
+      if (!name || !phone || !pickup || !drop || !date || !vehicle || !Trip) {
         alert('Please fill all required fields.');
         return;
       }
@@ -2107,6 +2288,7 @@
 🏁 *Drop:* ${drop}
 📅 *Date:* ${date}
 🚘 *Vehicle:* ${vehicle}
+ #  *Trips:* ${Trip}
 📝 *Notes:* ${notes || 'None'}`;
 
       window.open(`https://wa.me/918979741166?text=${encodeURIComponent(message)}`, '_blank');
