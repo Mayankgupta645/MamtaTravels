@@ -9,14 +9,14 @@
         <priority>1.0</priority>
     </url>
 
-    <!-- About -->
+    <!-- About Us -->
     <url>
         <loc>https://www.mamtatravels.com/About.html</loc>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
 
-    <!-- Booking -->
+    <!-- Booking / Request a Quote -->
     <url>
         <loc>https://www.mamtatravels.com/Book_now.html</loc>
         <changefreq>weekly</changefreq>
@@ -30,7 +30,7 @@
         <priority>0.8</priority>
     </url>
 
-    <!-- Services -->
+    <!-- Services / Itineraries -->
     <url>
         <loc>https://www.mamtatravels.com/Service.html</loc>
         <changefreq>monthly</changefreq>
