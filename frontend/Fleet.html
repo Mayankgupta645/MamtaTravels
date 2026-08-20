@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   <meta name="description"
       content="Explore the Mamta Travels fleet in Agra, featuring Maruti Suzuki Dzire, Toyota Innova Crysta, Toyota Fortuner, Tempo Traveller, Volvo Coach and Mercedes-Benz E-Class for sightseeing, airport transfers and outstation travel.">
@@ -904,6 +905,187 @@
 .breadcrumb-nav span:last-child {
     color: #222;
     font-weight: 600;
+}
+
+/* Responsive layout safeguards */
+@media (max-width: 1024px) {
+  .container,
+  .container-fluid {
+    width: min(100% - 32px, 960px);
+  }
+
+  .main-menu {
+    gap: 16px;
+  }
+
+  .main-menu li a {
+    font-size: 12px;
+  }
+
+  .fleet-showcase {
+    padding: 24px 0 0;
+  }
+
+  .fleet-grid {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container,
+  .container-fluid {
+    width: min(100% - 28px, 680px);
+  }
+
+  .header-top-bar {
+    display: none;
+  }
+
+  .nav-inner-menu {
+    padding: 12px 0;
+  }
+
+  .primary-menu > div:last-child {
+    display: flex;
+    align-items: center;
+  }
+
+  .title-wrap h1 {
+    font-size: clamp(27px, 7vw, 36px);
+    line-height: 1.15;
+  }
+
+  .fleet-intro {
+    margin: 12px 0 24px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .fleet-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .fleet-grid .col-md-6 > div {
+    min-width: 0;
+  }
+
+  .fleet-grid .col-md-6 > div > img {
+    height: 180px !important;
+    padding: 10px !important;
+  }
+
+  .fleet-grid .col-md-6 > div > div:last-child {
+    padding: 16px !important;
+  }
+
+  .fleet-grid .col-md-6 > div > div:last-child > div:nth-of-type(3) {
+    gap: 6px 12px;
+  }
+
+  .fleet-grid .theme-btn {
+    min-height: 44px;
+  }
+
+  .fleet-seo-content {
+    padding: 44px 0;
+  }
+
+  .fleet-seo-content h2 {
+    font-size: clamp(26px, 7vw, 34px);
+    line-height: 1.2;
+  }
+
+  .fleet-seo-content h3 {
+    font-size: 20px;
+    line-height: 1.3;
+  }
+
+  .tripex-review-form-area {
+    width: min(100% - 28px, 680px);
+    margin: 28px auto 0;
+    padding: 20px;
+  }
+
+  .tripex-review-form-area h2 {
+    font-size: 25px;
+    line-height: 1.2;
+  }
+
+  .accordion-content {
+    padding: 14px 16px 18px 56px;
+  }
+
+  .brands-track {
+    gap: 32px;
+  }
+
+  .footer-widget-area {
+    padding: 52px 0 24px;
+  }
+
+  .footer-widget {
+    margin-bottom: 30px !important;
+  }
+
+  .copyright-area .row {
+    text-align: center;
+  }
+
+  .copyright-social a {
+    margin: 8px 3px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .container,
+  .container-fluid {
+    width: min(100% - 24px, 440px);
+  }
+
+  .brand-logo {
+    gap: 6px;
+  }
+
+  .brand-logo img {
+    max-width: 36px;
+  }
+
+  .logo-text {
+    font-size: 17px;
+  }
+
+  .mobile-nav-drawer a {
+    padding: 11px 14px;
+  }
+
+  .fleet-grid .col-md-6 > div > img {
+    height: 155px !important;
+  }
+
+  .fleet-grid .col-md-6 > div > div:last-child > div:nth-of-type(3) {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .fleet-seo-content .theme-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .breadcrumb-nav .container {
+    flex-wrap: wrap;
+  }
+
+  .accordion-title {
+    padding: 14px 12px;
+    font-size: 14px;
+  }
+
+  .accordion-content {
+    padding-left: 16px;
+  }
 }
     </style>
 </head>
