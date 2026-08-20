@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
  <title>Agra Tour Packages & Travel Itineraries | Mamta Travels</title>
 
@@ -1463,6 +1464,210 @@
     .brand img {
         width: 100px;
         height: 50px;
+    }
+}
+
+/* Responsive layout safeguards */
+@media (max-width: 1024px) {
+    .primary-menu {
+        gap: 16px;
+    }
+
+    .main-menu {
+        gap: 16px;
+    }
+
+    .main-menu li a {
+        font-size: 11px;
+    }
+
+    .itinerary-card-header,
+    .itinerary-card-body {
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+
+    .timeline-item {
+        grid-template-columns: 115px minmax(0, 1fr);
+        gap: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: min(100% - 28px, 680px);
+    }
+
+    .nav-inner-menu {
+        padding: 12px 0;
+    }
+
+    .primary-menu > div:last-child {
+        display: flex;
+        align-items: center;
+    }
+
+    .itinerary-hero {
+        min-height: 0;
+        padding: 88px 0 72px;
+    }
+
+    .itinerary-hero-content {
+        padding: 0;
+    }
+
+    .itinerary-hero h1 {
+        font-size: clamp(36px, 10vw, 58px);
+        overflow-wrap: anywhere;
+    }
+
+    .itinerary-hero p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .itineraries-section,
+    .faq-section {
+        padding: 56px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 38px;
+    }
+
+    .section-heading h2,
+    .faq-heading h2 {
+        font-size: clamp(30px, 8vw, 42px);
+        line-height: 1.18;
+    }
+
+    .itinerary-card {
+        margin-bottom: 24px;
+    }
+
+    .itinerary-card-header,
+    .itinerary-card-body {
+        padding: 24px 20px;
+    }
+
+    .itinerary-card-header h3 {
+        font-size: clamp(23px, 6vw, 30px);
+        overflow-wrap: anywhere;
+    }
+
+    .itinerary-description {
+        font-size: 14px;
+        line-height: 1.75;
+        overflow-wrap: anywhere;
+    }
+
+    .itinerary-timeline {
+        margin: 20px 0 26px;
+        padding-left: 24px;
+    }
+
+    .timeline-item {
+        display: block;
+        padding-bottom: 20px;
+    }
+
+    .timeline-time {
+        display: block;
+        margin-bottom: 5px;
+        white-space: normal;
+    }
+
+    .timeline-content {
+        overflow-wrap: anywhere;
+    }
+
+    .itinerary-book {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .book-itinerary-btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 46px;
+    }
+
+    .faq-container {
+        padding: 0;
+    }
+
+    .accordion-title {
+        padding: 16px;
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    .accordion-content {
+        padding: 0 16px 18px 66px;
+    }
+
+    .footer-widget-area {
+        padding: 54px 0 24px;
+    }
+
+    .footer-widget {
+        margin-bottom: 30px !important;
+    }
+
+    .copyright-social {
+        justify-content: flex-start;
+        margin-top: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: min(100% - 24px, 440px);
+    }
+
+    .brand-logo {
+        gap: 6px;
+    }
+
+    .brand-logo img {
+        height: 34px;
+        max-width: 36px;
+    }
+
+    .logo-text {
+        font-size: 18px;
+    }
+
+    .itinerary-hero {
+        padding: 76px 0 58px;
+    }
+
+    .itinerary-hero h1 {
+        font-size: clamp(34px, 10vw, 46px);
+    }
+
+    .itinerary-card-header,
+    .itinerary-card-body {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .tour-highlights {
+        gap: 8px;
+    }
+
+    .highlight-item {
+        padding: 12px;
+    }
+
+    .accordion-content {
+        padding-left: 16px;
+    }
+
+    body > .itinerary-description {
+        width: min(100% - 24px, 440px);
+        margin: 0 auto 24px;
     }
 }
 
