@@ -14,12 +14,14 @@
 
   <meta name="robots" content="index, follow">
 
+  <link rel="canonical" href="https://www.mamtatravels.com/Book_now.html">
+
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Book Agra Taxi & Cab Services | MamtaTravels">
   <meta property="og:description"
     content="Book reliable taxi services in Agra for airport transfers, Taj Mahal sightseeing, outstation trips, corporate travel, and private tours.">
-  <meta property="og:url" content="https://mamtatravels.com/Book_now.html">
+  <meta property="og:url" content="https://www.mamtatravels.com/Book_now.html">
   <meta property="og:site_name" content="MamtaTravels">
   <meta property="og:image" content="https://mamtatravels.com/images/logo.webp">
   <meta property="og:image:alt" content="MamtaTravels">
@@ -509,6 +511,16 @@
       }
     }
   </style>
+  <style>
+    .google-reviews { max-width: 760px; margin: 35px auto; padding: 26px; background: #fff; border-radius: 14px; }
+    .google-reviews h2 { margin: 0 0 6px; } .google-review-track { min-height: 145px; }
+    .google-review { display: none; padding: 16px 4px 8px; } .google-review.is-active { display: block; }
+    .google-review-stars { color: #f5a623; letter-spacing: 2px; } .google-review p { color: #555; font-size: 16px; }
+    .google-review cite { color: #222; font-style: normal; font-weight: 700; }
+    .google-review-controls { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+    .google-review-controls button { border: 1px solid #d5d5d5; background: #fff; border-radius: 50%; width: 34px; height: 34px; cursor: pointer; }
+    .google-review-link { margin-left: auto; font-weight: 700; color: #1769aa; }
+  </style>
 </head>
 
 <body>
@@ -528,6 +540,8 @@
       >
 
         <h1>Book Your Ride</h1>
+
+        <p>Planning your route? Read our <a href="./blog.html">Agra travel guides</a> for Taj Mahal visits, Delhi transfers and vehicle tips.</p>
 
         <!-- Name -->
         <div class="form-group">
@@ -1033,5 +1047,17 @@ Please share the quotation and availability. Thank you!`;
 
   </script>
 
+  <section class="google-reviews" aria-labelledby="booking-reviews-title">
+    <h2 id="booking-reviews-title">Google reviews from travellers</h2>
+    <p>4.8 stars from 26 Google reviews.</p>
+    <div class="google-review-track">
+      <figure class="google-review is-active"><div class="google-review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Best tour and travel company. I traveled from Delhi airport to Jaipur with my friend.”</p><cite>Prince Upadhyay</cite></figure>
+      <figure class="google-review"><div class="google-review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“I traveled last month to Agra Jaipur Delhi, a Golden Triangle trip with my foreign friend. The service was very nice, comfortable and drivers had an idea with proper details.”</p><cite>Vaishali Sharma</cite></figure>
+    </div>
+    <div class="google-review-controls"><button type="button" data-review-prev aria-label="Previous review">&lsaquo;</button><button type="button" data-review-next aria-label="Next review">&rsaquo;</button><a class="google-review-link" href="https://www.google.com/maps/place/Mamta+Travels/@26.6284061,73.8783471,7z/data=!3m1!4b1!4m6!3m5!1s0xaa0c569835a3d647:0x759db34ddcd703b!8m2!3d26.6284062!4d73.8783471!16s%2Fg%2F11xnnq0msk" target="_blank" rel="noopener noreferrer">View all reviews on Google</a></div>
+  </section>
+  <script>
+    document.querySelectorAll('.google-reviews').forEach(function (slider) { var reviews = slider.querySelectorAll('.google-review'); var current = 0; function showReview(index) { reviews[current].classList.remove('is-active'); current = (index + reviews.length) % reviews.length; reviews[current].classList.add('is-active'); } slider.querySelector('[data-review-prev]').addEventListener('click', function () { showReview(current - 1); }); slider.querySelector('[data-review-next]').addEventListener('click', function () { showReview(current + 1); }); setInterval(function () { showReview(current + 1); }, 7000); });
+  </script>
 </body>
 </html>
