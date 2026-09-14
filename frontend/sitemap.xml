@@ -37,4 +37,11 @@
         <priority>0.9</priority>
     </url>
 
+    <!-- Travel guides -->
+    <url>
+        <loc>https://www.mamtatravels.com/blog.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
 </urlset>

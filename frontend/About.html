@@ -844,6 +844,19 @@
     }
 }
   </style>
+  <style>
+    .google-reviews { max-width: 1000px; margin: 42px auto; padding: 30px; background: #fff; border-radius: 14px; }
+    .google-reviews h2 { margin: 0 0 6px; }
+    .google-review-track { position: relative; min-height: 150px; }
+    .google-review { display: none; padding: 18px 4px 8px; }
+    .google-review.is-active { display: block; }
+    .google-review-stars { color: #f5a623; letter-spacing: 2px; }
+    .google-review p { color: #555; font-size: 17px; }
+    .google-review cite { color: #222; font-style: normal; font-weight: 700; }
+    .google-review-controls { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+    .google-review-controls button { border: 1px solid #d5d5d5; background: #fff; border-radius: 50%; width: 34px; height: 34px; cursor: pointer; }
+    .google-review-link { margin-left: auto; font-weight: 700; color: #1769aa; }
+  </style>
 </head>
 
 <body>
@@ -855,6 +868,7 @@
     <a href="./About.html" onclick="closeMobileNav()">About Us</a>
     <a href="./Fleet.html" onclick="closeMobileNav()">Our Fleet</a>
     <a href="./Service.html" onclick="closeMobileNav()">Itineraries</a>
+    <a href="./blog.html" onclick="closeMobileNav()">Travel Guide</a>
     <a href="./Service.html" onclick="closeMobileNav()">Safety</a>
     <a href="#faq" onclick="closeMobileNav()">FAQ</a>
     <a href="./Book_now.html" onclick="closeMobileNav()" class="theme-btn">Book Now <i class="fas fa-arrow-right"></i></a>
@@ -877,6 +891,7 @@
                 <li><a href="./About.html" class="active">About Us</a></li>
                 <li><a href="./Fleet.html">Our Fleet</a></li>
                 <li><a href="./Service.html">Itineraries</a></li>
+                    <li><a href="./blog.html">Travel Guide</a></li>
                     <li><a href="./Service.html">Safety</a></li>
                     <li><a href="#faq">FAQ</a></li>
               </ul>
@@ -900,7 +915,7 @@
   <section class="about-hero">
     <div class="about-hero-content">
       <div class="eyebrow">About Mamta Travels</div>
-      <h1>Car Rental &amp; Travel Services <br><em>in Agra</em></h1>
+      <h1>Car Rental &amp; Travel Services <br><em>Pan India</em></h1>
       <p>
         Mamta Travels is an Agra-based travel company providing comfortable and reliable
         car rental, taxi and private travel services for individuals, families and groups.
@@ -1085,6 +1100,16 @@
   </section>
 
 
+  <section class="google-reviews" aria-labelledby="about-reviews-title">
+    <h2 id="about-reviews-title">Google guest reviews</h2>
+    <p>4.8 stars from 26 Google reviews.</p>
+    <div class="google-review-track">
+      <figure class="google-review is-active"><div class="google-review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“I had an amazing experience with this tour and travel service. From the very beginning, the booking process was smooth and hassle-free. The team was highly professional, responsive, and ensured that all my travel needs were taken care of.”</p><cite>Tauseef Ahmed</cite></figure>
+      <figure class="google-review"><div class="google-review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Nice car service.”</p><cite>Deep Saxena</cite></figure>
+    </div>
+    <div class="google-review-controls"><button type="button" data-review-prev aria-label="Previous review">&lsaquo;</button><button type="button" data-review-next aria-label="Next review">&rsaquo;</button><a class="google-review-link" href="https://www.google.com/maps/place/Mamta+Travels/@26.6284061,73.8783471,7z/data=!3m1!4b1!4m6!3m5!1s0xaa0c569835a3d647:0x759db34ddcd703b!8m2!3d26.6284062!4d73.8783471!16s%2Fg%2F11xnnq0msk" target="_blank" rel="noopener noreferrer">View all reviews on Google</a></div>
+  </section>
+
   <!-- SEO FAQ -->
   <section class="about-section" id="faq">
     <div class="section-wrap">
@@ -1210,6 +1235,7 @@
                       <li><a href="./Service.html">Corporate Travel</a></li>
                       <li><a href="./Service.html">Wedding Fleet</a></li>
                       <li><a href="./Service.html">Sightseeing Tours</a></li>
+                      <li><a href="./blog.html">Agra Travel Guide</a></li>
                     </ul>
                   </div>
                 </div>
@@ -1284,6 +1310,9 @@
       document.getElementById('mobileDrawer').classList.remove('open');
       document.body.style.overflow = '';
     }
+  </script>
+  <script>
+    document.querySelectorAll('.google-reviews').forEach(function (slider) { var reviews = slider.querySelectorAll('.google-review'); var current = 0; function showReview(index) { reviews[current].classList.remove('is-active'); current = (index + reviews.length) % reviews.length; reviews[current].classList.add('is-active'); } slider.querySelector('[data-review-prev]').addEventListener('click', function () { showReview(current - 1); }); slider.querySelector('[data-review-next]').addEventListener('click', function () { showReview(current + 1); }); setInterval(function () { showReview(current + 1); }, 7000); });
   </script>
 </body>
 </html>

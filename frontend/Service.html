@@ -12,7 +12,7 @@
 
 <meta name="robots" content="index, follow">
 
-<link rel="canonical" href="https://mamtatravels.com/Service.html">
+<link rel="canonical" href="https://www.mamtatravels.com/Service.html">
 
 <meta property="og:type" content="website">
 
@@ -23,7 +23,7 @@
     content="Discover Taj Mahal tours, Delhi-Agra trips, Golden Triangle tours, Ayodhya and Varanasi itineraries with private transportation from Mamta Travels.">
 
 <meta property="og:url"
-    content="https://mamtatravels.com/Service.html">
+    content="https://www.mamtatravels.com/Service.html">
 
 <meta property="og:site_name"
     content="Mamta Travels">
@@ -1672,6 +1672,16 @@
 }
 
     </style>
+    <style>
+        .google-reviews { max-width: 1000px; margin: 42px auto; padding: 30px; background: #fff; border-radius: 14px; }
+        .google-reviews h2 { margin: 0 0 6px; } .google-review-track { min-height: 150px; }
+        .google-review { display: none; padding: 18px 4px 8px; } .google-review.is-active { display: block; }
+        .google-review-stars { color: #f5a623; letter-spacing: 2px; } .google-review p { color: #555; font-size: 17px; }
+        .google-review cite { color: #222; font-style: normal; font-weight: 700; }
+        .google-review-controls { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+        .google-review-controls button { border: 1px solid #d5d5d5; background: #fff; border-radius: 50%; width: 34px; height: 34px; cursor: pointer; }
+        .google-review-link { margin-left: auto; font-weight: 700; color: #1769aa; }
+    </style>
 
 </head>
 
@@ -1694,6 +1704,8 @@
         <a href="./Fleet.html" onclick="closeMobileNav()">Our Fleet</a>
 
         <a href="./Service.html" onclick="closeMobileNav()">Itineraries</a>
+
+        <a href="./blog.html" onclick="closeMobileNav()">Travel Guide</a>
 
         <a href="./About.html#safety" onclick="closeMobileNav()">Safety</a>
 
@@ -1774,6 +1786,12 @@
                                 </li>
 
                                 <li>
+                                    <a href="./blog.html">
+                                        Travel Guide
+                                    </a>
+                                </li>
+
+                                <li>
                                     <a href="./Service.html">
                                         Safety
                                     </a>
@@ -1844,7 +1862,7 @@
                 </div>
 
                 <h1>
-    Agra Tours & India Travel
+    Tours & India Travel
     <span>Itineraries</span>
 </h1>
 
@@ -3238,6 +3256,16 @@
     </div>
 </section>
 
+<section class="google-reviews" aria-labelledby="service-reviews-title">
+        <h2 id="service-reviews-title">Google reviews about our tours</h2>
+        <p>4.8 stars from 26 Google reviews.</p>
+        <div class="google-review-track">
+            <figure class="google-review is-active"><div class="google-review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Best experience of my life.”</p><cite>Riya Pamnani</cite></figure>
+            <figure class="google-review"><div class="google-review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“I book the cab, the cab was clean and driver was professional.”</p><cite>shan das</cite></figure>
+        </div>
+        <div class="google-review-controls"><button type="button" data-review-prev aria-label="Previous review">&lsaquo;</button><button type="button" data-review-next aria-label="Next review">&rsaquo;</button><a class="google-review-link" href="https://www.google.com/maps/place/Mamta+Travels/@26.6284061,73.8783471,7z/data=!3m1!4b1!4m6!3m5!1s0xaa0c569835a3d647:0x759db34ddcd703b!8m2!3d26.6284062!4d73.8783471!16s%2Fg%2F11xnnq0msk" target="_blank" rel="noopener noreferrer">View all reviews on Google</a></div>
+    </section>
+
     <!-- =========================================================
          FAQ
     ========================================================= -->
@@ -3595,6 +3623,12 @@
                                             </li>
 
                                             <li>
+                                                <a href="./blog.html">
+                                                    Agra Travel Guide
+                                                </a>
+                                            </li>
+
+                                            <li>
                                                 <a href="./Service.html">
                                                     Sightseeing Tours
                                                 </a>
@@ -3858,6 +3892,9 @@
     </script>
 
 
+    <script>
+        document.querySelectorAll('.google-reviews').forEach(function (slider) { var reviews = slider.querySelectorAll('.google-review'); var current = 0; function showReview(index) { reviews[current].classList.remove('is-active'); current = (index + reviews.length) % reviews.length; reviews[current].classList.add('is-active'); } slider.querySelector('[data-review-prev]').addEventListener('click', function () { showReview(current - 1); }); slider.querySelector('[data-review-next]').addEventListener('click', function () { showReview(current + 1); }); setInterval(function () { showReview(current + 1); }, 7000); });
+    </script>
 </body>
 
 </html>

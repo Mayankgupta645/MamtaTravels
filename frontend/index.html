@@ -1320,6 +1320,20 @@
 }
   </style>
   <meta name="google-site-verification" content="pZFI9hmluKFGs-p7xL7esVr7cZHid0Oi7DoG59p8Wfs" />
+  <style>
+    .google-reviews { max-width: 1000px; margin: 42px auto; padding: 30px; background: #fff; border-radius: 14px; }
+    .google-reviews h2 { margin: 0 0 6px; }
+    .google-review-track { position: relative; min-height: 150px; }
+    .google-review { display: none; padding: 18px 4px 8px; }
+    .google-review.is-active { display: block; }
+    .google-review-stars { color: #f5a623; letter-spacing: 2px; }
+    .google-review p { color: #555; font-size: 17px; }
+    .google-review cite { color: #222; font-style: normal; font-weight: 700; }
+    .google-review-controls { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+    .google-review-controls button { border: 1px solid #d5d5d5; background: #fff; border-radius: 50%; width: 34px; height: 34px; cursor: pointer; }
+    .google-review-controls button:hover { background: #f4f4f4; }
+    .google-review-link { margin-left: auto; font-weight: 700; color: #1769aa; }
+  </style>
 </head>
 
 <body>
@@ -1347,6 +1361,7 @@
     <a href="./About.html" onclick="closeMobileNav()">About Us </a>
     <a href="./Fleet.html" onclick="closeMobileNav()">Our Fleet </a>
     <a href="./Service.html" onclick="closeMobileNav()">Itineraries</a>
+    <a href="./blog.html" onclick="closeMobileNav()">Travel Guide</a>
     <a href="./Service.html" onclick="closeMobileNav()">Safety</a>
     <a href="#faq" onclick="closeMobileNav()">FAQ</a>
     <a href="#booking" onclick="closeMobileNav()" class="theme-btn">Book Now <i class="fas fa-arrow-right"></i></a>
@@ -1389,6 +1404,7 @@
                 <li><a href="./About.html">About Us</a></li>
                 <li><a href="./Fleet.html">Our Fleet</a></li>
                 <li><a href="./Service.html">Itineraries</a></li>
+                <li><a href="./blog.html">Travel Guide</a></li>
                 <li><a href="./About.html">Safety</a></li>
                 <li><a href="#faq">FAQ</a></li>
               </ul>
@@ -1416,7 +1432,7 @@
     </div>
     <div class="hero-content">
       <div class="hero-tag">Premium Travel Experience</div>
-      <h1 class="hero-title">Premium Taxi Service in Agra</h1>
+      <h1 class="hero-title">Premium Taxi Service Pan India </h1>
       <p style="color:var(--text); font-size:16px; line-height:1.6;">
         Reliable Agra taxi services for airport transfers, Taj Mahal sightseeing, Delhi–Agra trips, outstation travel and private chauffeur-driven journeys.
       </p>
@@ -1503,7 +1519,7 @@
                         Agra and North India.</li>
                       <li><i class="fas fa-badge-check"></i>98% on-time rate — we track flights, monitor traffic, and
                         plan around it.</li>
-                      <li><i class="fas fa-badge-check"></i>5★ rated on Google. Real reviews from real guests.</li>
+                      <li><i class="fas fa-badge-check"></i>4.8★ rated on Google from 26 real guest reviews.</li>
                       <li><i class="fas fa-badge-check"></i>No surge pricing. The quote you receive is what you pay —
                         full stop.</li>
                       <li><i class="fas fa-badge-check"></i>Fleet ranges from economy sedans to 32-seat luxury coaches.
@@ -1888,6 +1904,16 @@
     </div>
 </section>
 
+              <section class="google-reviews" aria-labelledby="homepage-reviews-title">
+                <h2 id="homepage-reviews-title">What Google guests say</h2>
+                <p>4.8 stars from 26 Google reviews.</p>
+                <div class="google-review-track">
+                  <figure class="google-review is-active"><div class="google-review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“I book the cab for my parent, they were very happy and well manner driver. Booking again for sure.”</p><cite>D. S.V.S Badrinath Mohit</cite></figure>
+                  <figure class="google-review"><div class="google-review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“The car was clean, well-maintained, and equipped with modern facilities like mobile charging and AC, making the journey smooth and stress-free.”</p><cite>Amit Kushwah</cite></figure>
+                </div>
+                <div class="google-review-controls"><button type="button" data-review-prev aria-label="Previous review">&lsaquo;</button><button type="button" data-review-next aria-label="Next review">&rsaquo;</button><a class="google-review-link" href="https://www.google.com/maps/place/Mamta+Travels/@26.6284061,73.8783471,7z/data=!3m1!4b1!4m6!3m5!1s0xaa0c569835a3d647:0x759db34ddcd703b!8m2!3d26.6284062!4d73.8783471!16s%2Fg%2F11xnnq0msk" target="_blank" rel="noopener noreferrer">View all reviews on Google</a></div>
+              </section>
+
               <!-- FAQ / REVIEW SECTION -->
               <div class="tripex-review-form-area" id="faq" data-aos="fade-up" data-aos-duration="1400">
                 <h2>Frequently Asked Questions</h2>
@@ -2183,6 +2209,7 @@
                       <li><a href="./Service.html">Corporate Travel</a></li>
                       <li><a href="./Service.html">Wedding Fleet</a></li>
                       <li><a href="./Service.html">Sightseeing Tours</a></li>
+                      <li><a href="./blog.html">Agra Travel Guide</a></li>
                     </ul>
                   </div>
                 </div>
@@ -2321,6 +2348,16 @@
     }
   </script>
 
+  <script>
+    document.querySelectorAll('.google-reviews').forEach(function (slider) {
+      var reviews = slider.querySelectorAll('.google-review');
+      var current = 0;
+      function showReview(index) { reviews[current].classList.remove('is-active'); current = (index + reviews.length) % reviews.length; reviews[current].classList.add('is-active'); }
+      slider.querySelector('[data-review-prev]').addEventListener('click', function () { showReview(current - 1); });
+      slider.querySelector('[data-review-next]').addEventListener('click', function () { showReview(current + 1); });
+      setInterval(function () { showReview(current + 1); }, 7000);
+    });
+  </script>
 </body>
 
 </html>

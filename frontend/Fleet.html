@@ -1088,6 +1088,16 @@
   }
 }
     </style>
+  <style>
+    .google-reviews { max-width: 1000px; margin: 42px auto; padding: 30px; background: #fff; border-radius: 14px; }
+    .google-reviews h2 { margin: 0 0 6px; } .google-review-track { min-height: 150px; }
+    .google-review { display: none; padding: 18px 4px 8px; } .google-review.is-active { display: block; }
+    .google-review-stars { color: #f5a623; letter-spacing: 2px; } .google-review p { color: #555; font-size: 17px; }
+    .google-review cite { color: #222; font-style: normal; font-weight: 700; }
+    .google-review-controls { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+    .google-review-controls button { border: 1px solid #d5d5d5; background: #fff; border-radius: 50%; width: 34px; height: 34px; cursor: pointer; }
+    .google-review-link { margin-left: auto; font-weight: 700; color: #1769aa; }
+  </style>
 </head>
 <body>
   <!-- MOBILE NAV DRAWER -->
@@ -1109,6 +1119,8 @@
         <a href="./Fleet.html" onclick="closeMobileNav()">Our Fleet</a>
 
         <a href="./Service.html" onclick="closeMobileNav()">Itineraries</a>
+
+        <a href="./blog.html" onclick="closeMobileNav()">Travel Guide</a>
 
         <a href="./Service.html" onclick="closeMobileNav()">Safety</a>
 
@@ -1189,6 +1201,12 @@
                                 </li>
 
                                 <li>
+                                  <a href="./blog.html">
+                                    Travel Guide
+                                  </a>
+                                </li>
+
+                                <li>
                                     <a href="./Service.html">
                                         Safety
                                     </a>
@@ -1249,7 +1267,7 @@
                     <div class="title-wrap">
                       <h1>
     <i class="fas fa-car-side"></i>
-    Our Car Rental Fleet in Agra
+    Our Car Rental Fleet 
 </h1>
 <p class="fleet-intro">
     Explore the Mamta Travels fleet of comfortable and chauffeur-driven vehicles
@@ -1471,6 +1489,16 @@
     </div>
 </nav>
 
+            <section class="google-reviews" aria-labelledby="fleet-reviews-title">
+              <h2 id="fleet-reviews-title">Google reviews about our vehicles</h2>
+              <p>4.8 stars from 26 Google reviews.</p>
+              <div class="google-review-track">
+                <figure class="google-review is-active"><div class="google-review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Best service in agra.”</p><cite>Nitin yadav</cite></figure>
+                <figure class="google-review"><div class="google-review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Best customer care service.”</p><cite>Yogesh Kushwah</cite></figure>
+              </div>
+              <div class="google-review-controls"><button type="button" data-review-prev aria-label="Previous review">&lsaquo;</button><button type="button" data-review-next aria-label="Next review">&rsaquo;</button><a class="google-review-link" href="https://www.google.com/maps/place/Mamta+Travels/@26.6284061,73.8783471,7z/data=!3m1!4b1!4m6!3m5!1s0xaa0c569835a3d647:0x759db34ddcd703b!8m2!3d26.6284062!4d73.8783471!16s%2Fg%2F11xnnq0msk" target="_blank" rel="noopener noreferrer">View all reviews on Google</a></div>
+            </section>
+
                   <!-- FAQ / REVIEW SECTION -->
             <div class="tripex-review-form-area faq-section" id="faq" data-aos="fade-up" data-aos-duration="1400">
               <h2>Frequently Asked Questions</h2>
@@ -1570,6 +1598,7 @@
 <li><a href="./Service.html">Corporate Travel</a></li>
 <li><a href="./Service.html">Wedding Fleet</a></li>
 <li><a href="./Service.html">Sightseeing Tours</a></li>
+<li><a href="./blog.html">Agra Travel Guide</a></li>
                   </ul>
                 </div>
               </div>
@@ -1700,5 +1729,8 @@
     window.open(`https://wa.me/918979741166?text=${encodeURIComponent(message)}`, '_blank');
   }
 </script>
+  <script>
+    document.querySelectorAll('.google-reviews').forEach(function (slider) { var reviews = slider.querySelectorAll('.google-review'); var current = 0; function showReview(index) { reviews[current].classList.remove('is-active'); current = (index + reviews.length) % reviews.length; reviews[current].classList.add('is-active'); } slider.querySelector('[data-review-prev]').addEventListener('click', function () { showReview(current - 1); }); slider.querySelector('[data-review-next]').addEventListener('click', function () { showReview(current + 1); }); setInterval(function () { showReview(current + 1); }, 7000); });
+  </script>
 </body>
 </html>
