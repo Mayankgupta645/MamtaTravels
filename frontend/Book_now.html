@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
 
   <meta name="description"
-    content="Book Agra taxi services for airport transfers, outstation trips, sightseeing tours, and reliable 24/7 chauffeur travel.">
+    content="Request an Agra taxi quote for Taj Mahal sightseeing, airport transfers or outstation travel. Share your trip details with Mamta Travels.">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
@@ -20,7 +20,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Book Agra Taxi & Cab Services | MamtaTravels">
   <meta property="og:description"
-    content="Book reliable taxi services in Agra for airport transfers, Taj Mahal sightseeing, outstation trips, corporate travel, and private tours.">
+    content="Request an Agra taxi quote for Taj Mahal sightseeing, airport transfers or outstation travel. Share your trip details with Mamta Travels.">
   <meta property="og:url" content="https://www.mamtatravels.com/Book_now.html">
   <meta property="og:site_name" content="MamtaTravels">
   <meta property="og:image" content="https://mamtatravels.com/images/logo.webp">
@@ -61,6 +61,48 @@
     },
     "sameAs": [
       "https://www.instagram.com/mamtatravelsoffical/"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.mamtatravels.com/Book_now.html#webpage",
+        "url": "https://www.mamtatravels.com/Book_now.html",
+        "name": "Book Agra Taxi & Cab Services | MamtaTravels",
+        "description": "Request an Agra taxi quote for Taj Mahal sightseeing, airport transfers or outstation travel.",
+        "isPartOf": {
+          "@id": "https://www.mamtatravels.com/#website"
+        },
+        "about": {
+          "@id": "https://www.mamtatravels.com/#organization"
+        },
+        "breadcrumb": {
+          "@id": "https://www.mamtatravels.com/Book_now.html#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.mamtatravels.com/Book_now.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.mamtatravels.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Book Now",
+            "item": "https://www.mamtatravels.com/Book_now.html"
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -513,18 +555,64 @@
   </style>
   <style>
     .google-reviews { max-width: 760px; margin: 35px auto; padding: 26px; background: #fff; border-radius: 14px; }
-    .google-reviews h2 { margin: 0 0 6px; } .google-review-track { min-height: 145px; }
-    .google-review { display: none; padding: 16px 4px 8px; } .google-review.is-active { display: block; }
-    .google-review-stars { color: #f5a623; letter-spacing: 2px; } .google-review p { color: #555; font-size: 16px; }
-    .google-review cite { color: #222; font-style: normal; font-weight: 700; }
-    .google-review-controls { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
-    .google-review-controls button { border: 1px solid #d5d5d5; background: #fff; border-radius: 50%; width: 34px; height: 34px; cursor: pointer; }
-    .google-review-link { margin-left: auto; font-weight: 700; color: #1769aa; }
+    .google-reviews h2 { margin: 0 0 6px; }
+    .google-review-link { display: inline-block; margin-top: 12px; font-weight: 700; color: #1769aa; }
+    .booking-guide { max-width: 900px; margin: 0 auto 50px; padding: 32px 24px; color: var(--text); line-height: 1.7; }
+    .booking-guide h2, .booking-guide h3 { color: var(--gold); font-family: 'Playfair Display', serif; }
+    .booking-guide h3 { margin-top: 24px; }
+    .booking-guide a { color: var(--gold-light); }
+    .booking-guide li { margin: 8px 0; }
+    .skip-link { position: absolute; top: -50px; left: 16px; z-index: 1100; padding: 10px 14px; background: var(--dark2); color: var(--text); }
+    .skip-link:focus { top: 10px; }
+    .booking-header { position: sticky; top: 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px clamp(16px, 5vw, 60px); background: var(--dark2); border-bottom: 1px solid rgba(201, 168, 76, 0.25); }
+    .booking-brand { color: var(--text); font: 700 24px 'Playfair Display', serif; text-decoration: none; white-space: nowrap; }
+    .booking-brand span { color: var(--gold-light); }
+    .booking-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+    .booking-nav a { color: var(--text); font-size: 14px; text-decoration: none; }
+    .booking-nav a:hover, .booking-nav a[aria-current="page"] { color: var(--gold-light); }
+    .booking-header a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+    html[data-theme="light"] .tripex-tour-pricing-box .form-control,
+    html[data-theme="light"] .tripex-tour-pricing-box .form-select,
+    html[data-theme="light"] .tripex-tour-pricing-box textarea,
+    html[data-theme="light"] .tripex-tour-pricing-box .input-group-text { border-color: rgba(0, 0, 0, 0.18); }
+    html[data-theme="light"] .tripex-tour-pricing-box input[type="date"] { color-scheme: light; }
+    html[data-theme="light"] .contact-box p { color: #444; }
+    html[data-theme="light"] .contact-box a { color: #252525; }
+    html[data-theme="light"] .contact-box .address-text { color: #656565 !important; }
+    html[data-theme="light"] .privacy-note { color: #656565; }
+    @media (max-width: 900px) {
+      .booking-header { flex-wrap: wrap; }
+      .booking-nav { order: 3; flex-basis: 100%; }
+    }
+    @media (max-width: 560px) {
+      .booking-header { gap: 12px; padding: 12px 16px; }
+      .booking-brand { font-size: 21px; }
+      .booking-nav { justify-content: flex-start; gap: 8px 14px; }
+      .booking-nav a { font-size: 13px; }
+      .booking-guide { padding: 28px 18px; }
+    }
   </style>
+  <link rel="stylesheet" href="./theme.css">
+  <script src="./theme.js" defer></script>
+  <script src="./reviews.js" defer></script>
 </head>
 
 <body>
 
+  <a class="skip-link" href="#booking">Skip to booking form</a>
+  <header class="booking-header">
+    <a class="booking-brand" href="./" aria-label="Mamta Travels home">Mamta<span>Travels</span></a>
+    <nav class="booking-nav" aria-label="Main navigation">
+      <a href="./">Home</a>
+      <a href="./About.html">About</a>
+      <a href="./Fleet.html">Fleet</a>
+      <a href="./Service.html">Tours</a>
+      <a href="./blog.html">Travel Guide</a>
+      <a href="./Book_now.html" aria-current="page">Book Now</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
   <!-- ================================
        BOOKING SECTION
   ================================= -->
@@ -756,6 +844,21 @@
 
   </section>
 
+
+  <section class="booking-guide" aria-labelledby="booking-guide-title">
+    <h2 id="booking-guide-title">What information helps us quote your Agra taxi trip?</h2>
+    <p>Share the details that affect your route and vehicle so Mamta Travels can check availability and prepare a clear quote. The form asks for your name, phone number, travel date, vehicle category and trip type. Add important pickup or drop-off details in the notes.</p>
+    <ul>
+      <li><strong>Give exact locations:</strong> Include the hotel, airport terminal, railway station or city address for pickup and drop-off.</li>
+      <li><strong>Describe the itinerary:</strong> Tell us whether you need a one-way ride, a return journey, local sightseeing or a multi-day trip.</li>
+      <li><strong>Choose a suitable vehicle:</strong> Consider the number of passengers and how much luggage you will bring. <a href="./Fleet.html">Compare the available vehicles</a> if you are unsure.</li>
+      <li><strong>Ask about the quote:</strong> Confirm what is included and whether parking, waiting time or additional stops affect the fare.</li>
+      <li><strong>Allow realistic time:</strong> For airport pickups or sightseeing, include arrival details and any timing constraints in your request.</li>
+    </ul>
+    <h3>What happens after you send a booking request?</h3>
+    <p>After you complete the required fields and select “Request Quote via WhatsApp,” the page opens a WhatsApp message with your trip details. Review the message and send it to Mamta Travels. Your request is not confirmed until the team replies with availability and the agreed fare; confirm the vehicle, pickup point and trip plan before you travel.</p>
+    <p>For a question or a change to your request, call <a href="tel:+918979741166">+91 8979741166</a> or <a href="https://wa.me/918979741166">contact Mamta Travels on WhatsApp</a>. For route ideas, see the <a href="./blog.html">Agra travel guides</a>.</p>
+  </section>
 
   <!-- ================================
        CLIENTS / BRANDS
@@ -1048,16 +1151,23 @@ Please share the quotation and availability. Thank you!`;
   </script>
 
   <section class="google-reviews" aria-labelledby="booking-reviews-title">
-    <h2 id="booking-reviews-title">Google reviews from travellers</h2>
-    <p>4.8 stars from 26 Google reviews.</p>
-    <div class="google-review-track">
-      <figure class="google-review is-active"><div class="google-review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Best tour and travel company. I traveled from Delhi airport to Jaipur with my friend.”</p><cite>Prince Upadhyay</cite></figure>
-      <figure class="google-review"><div class="google-review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“I traveled last month to Agra Jaipur Delhi, a Golden Triangle trip with my foreign friend. The service was very nice, comfortable and drivers had an idea with proper details.”</p><cite>Vaishali Sharma</cite></figure>
+    <h2 id="booking-reviews-title">Guest review highlights</h2>
+    <p class="google-review-intro">Rated 4.9 / 5 from 47 Google reviews. View Google for the latest reviews.</p>
+    <div class="review-carousel" data-review-carousel>
+      <div class="review-slider" data-direction="next" aria-live="polite">
+        <figure class="review-slide is-active">
+          <blockquote data-review-quote>I book the cab for my parent, they were very happy and well manner driver. Booking again for sure.</blockquote>
+          <figcaption data-review-author>D. S.V.S Badrinath Mohit</figcaption>
+        </figure>
+      </div>
+      <div class="review-controls">
+        <button type="button" data-review-previous aria-label="Previous review">&lsaquo;</button>
+        <span class="review-position" data-review-position aria-live="polite">1 / 7</span>
+        <button type="button" data-review-next aria-label="Next review">&rsaquo;</button>
+      </div>
     </div>
-    <div class="google-review-controls"><button type="button" data-review-prev aria-label="Previous review">&lsaquo;</button><button type="button" data-review-next aria-label="Next review">&rsaquo;</button><a class="google-review-link" href="https://www.google.com/maps/place/Mamta+Travels/@26.6284061,73.8783471,7z/data=!3m1!4b1!4m6!3m5!1s0xaa0c569835a3d647:0x759db34ddcd703b!8m2!3d26.6284062!4d73.8783471!16s%2Fg%2F11xnnq0msk" target="_blank" rel="noopener noreferrer">View all reviews on Google</a></div>
+    <a class="google-review-link" href="https://www.google.com/maps/place/Mamta+Travels/@26.6284061,73.8783471,7z/data=!3m1!4b1!4m6!3m5!1s0xaa0c569835a3d647:0x759db34ddcd703b!8m2!3d26.6284062!4d73.8783471!16s%2Fg%2F11xnnq0msk" target="_blank" rel="noopener noreferrer">See the current rating, review count and latest reviews on Google</a>
   </section>
-  <script>
-    document.querySelectorAll('.google-reviews').forEach(function (slider) { var reviews = slider.querySelectorAll('.google-review'); var current = 0; function showReview(index) { reviews[current].classList.remove('is-active'); current = (index + reviews.length) % reviews.length; reviews[current].classList.add('is-active'); } slider.querySelector('[data-review-prev]').addEventListener('click', function () { showReview(current - 1); }); slider.querySelector('[data-review-next]').addEventListener('click', function () { showReview(current + 1); }); setInterval(function () { showReview(current + 1); }, 7000); });
-  </script>
+  </main>
 </body>
 </html>

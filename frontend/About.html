@@ -4,7 +4,7 @@
  <meta charset="utf-8">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   <meta name="description"
-    content="Learn about Mamta Travels, a trusted travel company in Agra offering car rental, taxi services, Taj Mahal tours, sightseeing, airport transfers, Delhi–Agra trips and outstation travel with professional drivers.">
+    content="Learn about Mamta Travels, an Agra travel company offering taxi services, Taj Mahal tours, airport transfers and outstation trips.">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Mamta Travels">
@@ -662,11 +662,11 @@
 
     .text-box span i { color: var(--gold); margin-right: 6px; }
 
-    .text-box h4 { font-size: 16px; }
+    .text-box h3 { font-size: 16px; }
 
-    .text-box h4 a { color: var(--white); }
+    .text-box h3 a { color: var(--white); }
 
-    .text-box h4 a:hover { color: var(--gold); }
+    .text-box h3 a:hover { color: var(--gold); }
 
     .copyright-area {
       border-top: 1px solid rgba(255,255,255,.06);
@@ -847,16 +847,11 @@
   <style>
     .google-reviews { max-width: 1000px; margin: 42px auto; padding: 30px; background: #fff; border-radius: 14px; }
     .google-reviews h2 { margin: 0 0 6px; }
-    .google-review-track { position: relative; min-height: 150px; }
-    .google-review { display: none; padding: 18px 4px 8px; }
-    .google-review.is-active { display: block; }
-    .google-review-stars { color: #f5a623; letter-spacing: 2px; }
-    .google-review p { color: #555; font-size: 17px; }
-    .google-review cite { color: #222; font-style: normal; font-weight: 700; }
-    .google-review-controls { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
-    .google-review-controls button { border: 1px solid #d5d5d5; background: #fff; border-radius: 50%; width: 34px; height: 34px; cursor: pointer; }
-    .google-review-link { margin-left: auto; font-weight: 700; color: #1769aa; }
+    .google-review-link { display: inline-block; margin-top: 12px; font-weight: 700; color: #1769aa; }
   </style>
+  <link rel="stylesheet" href="./theme.css">
+  <script src="./theme.js" defer></script>
+  <script src="./reviews.js" defer></script>
 </head>
 
 <body>
@@ -864,7 +859,7 @@
   <!-- Mobile navigation -->
   <div class="mobile-nav-drawer" id="mobileDrawer">
     <span class="drawer-close" onclick="closeMobileNav()">✕</span>
-    <a href="./index.html" onclick="closeMobileNav()">Home</a>
+    <a href="./" onclick="closeMobileNav()">Home</a>
     <a href="./About.html" onclick="closeMobileNav()">About Us</a>
     <a href="./Fleet.html" onclick="closeMobileNav()">Our Fleet</a>
     <a href="./Service.html" onclick="closeMobileNav()">Itineraries</a>
@@ -880,14 +875,14 @@
       <div class="container">
         <div class="nav-inner-menu">
           <div class="primary-menu">
-            <a href="./index.html" class="brand-logo">
+            <a href="./" class="brand-logo">
               <img src="./images/logo.webp" alt="Mamta Travels logo - travel services in Agra" onerror="this.style.display='none'">
               <span class="logo-text">Mamta<span>Travels</span></span>
             </a>
 
             <nav>
               <ul class="main-menu">
-                <li><a href="./index.html">Home</a></li>
+                <li><a href="./">Home</a></li>
                 <li><a href="./About.html" class="active">About Us</a></li>
                 <li><a href="./Fleet.html">Our Fleet</a></li>
                 <li><a href="./Service.html">Itineraries</a></li>
@@ -1101,13 +1096,22 @@
 
 
   <section class="google-reviews" aria-labelledby="about-reviews-title">
-    <h2 id="about-reviews-title">Google guest reviews</h2>
-    <p>4.8 stars from 26 Google reviews.</p>
-    <div class="google-review-track">
-      <figure class="google-review is-active"><div class="google-review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“I had an amazing experience with this tour and travel service. From the very beginning, the booking process was smooth and hassle-free. The team was highly professional, responsive, and ensured that all my travel needs were taken care of.”</p><cite>Tauseef Ahmed</cite></figure>
-      <figure class="google-review"><div class="google-review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Nice car service.”</p><cite>Deep Saxena</cite></figure>
+    <h2 id="about-reviews-title">Guest review highlights</h2>
+    <p class="google-review-intro">Rated 4.9 / 5 from 47 Google reviews. View Google for the latest reviews.</p>
+    <div class="review-carousel" data-review-carousel>
+      <div class="review-slider" data-direction="next" aria-live="polite">
+        <figure class="review-slide is-active">
+          <blockquote data-review-quote>I book the cab for my parent, they were very happy and well manner driver. Booking again for sure.</blockquote>
+          <figcaption data-review-author>D. S.V.S Badrinath Mohit</figcaption>
+        </figure>
+      </div>
+      <div class="review-controls">
+        <button type="button" data-review-previous aria-label="Previous review">&lsaquo;</button>
+        <span class="review-position" data-review-position aria-live="polite">1 / 7</span>
+        <button type="button" data-review-next aria-label="Next review">&rsaquo;</button>
+      </div>
     </div>
-    <div class="google-review-controls"><button type="button" data-review-prev aria-label="Previous review">&lsaquo;</button><button type="button" data-review-next aria-label="Next review">&rsaquo;</button><a class="google-review-link" href="https://www.google.com/maps/place/Mamta+Travels/@26.6284061,73.8783471,7z/data=!3m1!4b1!4m6!3m5!1s0xaa0c569835a3d647:0x759db34ddcd703b!8m2!3d26.6284062!4d73.8783471!16s%2Fg%2F11xnnq0msk" target="_blank" rel="noopener noreferrer">View all reviews on Google</a></div>
+    <a class="google-review-link" href="https://www.google.com/maps/place/Mamta+Travels/@26.6284061,73.8783471,7z/data=!3m1!4b1!4m6!3m5!1s0xaa0c569835a3d647:0x759db34ddcd703b!8m2!3d26.6284062!4d73.8783471!16s%2Fg%2F11xnnq0msk" target="_blank" rel="noopener noreferrer">See the current rating, review count and latest reviews on Google</a>
   </section>
 
   <!-- SEO FAQ -->
@@ -1216,7 +1220,7 @@
                 <p>Premium travel experiences. Punctual. Safe. Unforgettable. 56 MIG, Shaheed Nagar, Agra, UP.</p>
                 <div class="text-box">
                   <span><i class="fas fa-headphones-alt"></i>Need help? Call or WhatsApp</span>
-                  <h4><a href="tel:+918979741166">+91 8979741166</a></h4>
+                  <h3><a href="tel:+918979741166">+91 8979741166</a></h3>
                 </div>
               </div>
             </div>
@@ -1310,9 +1314,6 @@
       document.getElementById('mobileDrawer').classList.remove('open');
       document.body.style.overflow = '';
     }
-  </script>
-  <script>
-    document.querySelectorAll('.google-reviews').forEach(function (slider) { var reviews = slider.querySelectorAll('.google-review'); var current = 0; function showReview(index) { reviews[current].classList.remove('is-active'); current = (index + reviews.length) % reviews.length; reviews[current].classList.add('is-active'); } slider.querySelector('[data-review-prev]').addEventListener('click', function () { showReview(current - 1); }); slider.querySelector('[data-review-next]').addEventListener('click', function () { showReview(current + 1); }); setInterval(function () { showReview(current + 1); }, 7000); });
   </script>
 </body>
 </html>
