@@ -64,6 +64,10 @@ html[data-theme] :is(header nav a:hover, header nav a[aria-current="page"], .mai
   color: var(--site-accent);
 }
 
+html[data-theme="light"] .navbar-toggler-custom span {
+  background-color: #111719 !important;
+}
+
 html[data-theme] :is(.google-reviews, .brands-section, .about-section, .journey-section, .commitment-section, .commitment-card, .about-cta, .faq-section, .itineraries-section, .itinerary-card, .tripex-tour-details-sec, .tripex-tour-sec, .tripex-tour-grid-item, .tripex-include-excluded-box, .tripex-review-form-area, .accordion-card-three, .tripex-tour-pricing-box, .contact-box, .toc, .guide-grid article) {
   background-color: var(--site-surface) !important;
   color: var(--site-text) !important;
@@ -246,6 +250,24 @@ html[data-theme="dark"] :is(article, .card, .bg-white, .bg-light, .white-box, .a
     top: 14px;
     right: 6vw;
     margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  header .primary-menu .brand-logo img {
+    width: 52px !important;
+    max-height: 36px;
+    height: auto !important;
+    object-fit: contain;
+  }
+
+  header .primary-menu .logo-text {
+    font-size: 18px !important;
+    white-space: nowrap;
+  }
+
+  header .primary-menu .navbar-toggler-custom {
+    flex-shrink: 0;
   }
 }
 
