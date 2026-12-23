@@ -33,7 +33,14 @@
   }
 
   document.querySelectorAll('header').forEach(function (header) {
-    addToggle(header.querySelector('.primary-menu') || header);
+    var target = header.querySelector('.primary-menu') || header;
+    var menuToggle = target.querySelector('.navbar-toggler-custom');
+
+    if (menuToggle && menuToggle.parentElement) {
+      target = menuToggle.parentElement;
+    }
+
+    addToggle(target);
   });
   document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
     if (buttons.indexOf(button) === -1) {
