@@ -75,8 +75,20 @@ html[data-theme] :is(.accordion-header, .accordion-content, .itinerary-card-body
   color: var(--site-text) !important;
 }
 
-html[data-theme] body :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption, label, dt, dd, .itinerary-description, .fleet-intro, .answer, .contact-box-title) {
-  color: var(--site-text);
+html[data-theme="dark"] body :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption, label, dt, dd, .itinerary-description, .fleet-intro, .answer, .contact-box-title) {
+  color: #f1efe9 !important;
+}
+
+html[data-theme="light"] body :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption, label, dt, dd, .itinerary-description, .fleet-intro, .answer, .contact-box-title) {
+  color: #282828 !important;
+}
+
+html[data-theme="light"] :is(article, .card, .white-box, .bg-white, .bg-light, .google-reviews, .brands-section, .about-section, .journey-section, .commitment-section, .commitment-card, .about-cta, .faq-section, .itineraries-section, .itinerary-card, .tripex-tour-details-sec, .tripex-tour-sec, .tripex-tour-grid-item, .tripex-review-form-area, .accordion-card-three, .tripex-tour-pricing-box, .contact-box, .toc, .guide-grid article, .booking-guide) :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption, label, dt, dd, strong, small, span) {
+  color: #282828 !important;
+}
+
+html[data-theme="light"] :is(article, .card, .white-box, .google-reviews, .brands-section, .commitment-card, .itinerary-card, .tripex-tour-grid-item, .toc, .guide-grid article) :is(.eyebrow, .article-meta, .google-review-intro, .review-position) {
+  color: #656565 !important;
 }
 
 html[data-theme] body a:not(.theme-btn):not(.site-theme-toggle) {
@@ -97,6 +109,7 @@ html[data-theme] .site-header .brand span {
 
 html[data-theme] :is(.hero-content, .about-hero-content, .itinerary-hero-content, .fleet-hero-content) :is(h1, h2, h3, p, span, .hero-tag, .eyebrow) {
   color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 html[data-theme="dark"] :is(.google-reviews, .brands-section, .about-section, .journey-section, .commitment-section, .commitment-card, .about-cta, .faq-section, .itineraries-section, .itinerary-card, .tripex-tour-details-sec, .tripex-tour-sec, .tripex-tour-grid-item, .tripex-include-excluded-box, .tripex-review-form-area, .accordion-card-three, .tripex-tour-pricing-box, .contact-box, .toc, .guide-grid article, .booking-guide) {
@@ -241,6 +254,108 @@ html[data-theme="dark"] :is(article, .card, .bg-white, .bg-light, .white-box, .a
   color: var(--site-muted) !important;
 }
 
+.footer-international {
+  padding: 34px 24px;
+  border-bottom: 1px solid var(--site-border);
+  background: linear-gradient(135deg, rgba(224, 187, 104, 0.12), rgba(224, 187, 104, 0.03));
+  text-align: center;
+}
+
+.footer-international-copy {
+  max-width: 760px;
+  margin: 0 auto 10px !important;
+  color: var(--site-muted) !important;
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(14px, 1.8vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.footer-international-link {
+  display: inline-block;
+  border: 0;
+  background: none;
+  color: var(--site-text) !important;
+  cursor: pointer;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.footer-international-link:hover,
+.footer-international-link:focus-visible {
+  color: var(--site-accent) !important;
+  outline: none;
+}
+
+.footer-international h3 {
+  margin: 0 0 8px;
+  color: var(--site-text);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.25;
+}
+
+.footer-international p {
+  margin: 0 0 18px;
+  color: var(--site-muted);
+}
+
+.footer-international-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.footer-international-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid var(--site-accent);
+  border-radius: 999px;
+  color: var(--site-accent) !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.footer-international-nav a:hover,
+.footer-international-nav a:focus-visible {
+  background: var(--site-accent);
+  color: var(--site-bg) !important;
+}
+
+.coming-soon-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1200;
+  max-width: calc(100vw - 48px);
+  padding: 14px 18px;
+  border: 1px solid var(--site-accent);
+  border-radius: 8px;
+  background: var(--site-surface);
+  color: var(--site-text);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none;
+}
+
+.coming-soon-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .review-slider {
   min-height: 120px;
   overflow: hidden;
@@ -321,4 +436,110 @@ html[data-theme="dark"] :is(article, .card, .bg-white, .bg-light, .white-box, .a
 @media (prefers-reduced-motion: reduce) {
   html[data-theme] body { transition: none; }
   .review-slide.is-active { animation: none; }
+}
+
+/* Keep footers readable in both themes. In light mode the footer remains
+   dark, so all footer text and links use contrast colors explicitly. */
+html[data-theme="light"] :is(.footer-v2, footer) {
+  background: #111719 !important;
+  color: #f1efe9 !important;
+  border-color: #3a4347;
+}
+
+html[data-theme="light"] :is(.footer-v2, footer) :is(h1, h2, h3, h4, h5, h6, p, span, li, small, label) {
+  color: #f1efe9 !important;
+}
+
+html[data-theme="light"] :is(.footer-v2, footer) :is(.widget-title, .logo-text, .footer-international-link) {
+  color: #f1efe9 !important;
+}
+
+html[data-theme="light"] :is(.footer-v2, footer) :is(.logo-text span, .footer-international-link, .copyright, .text-box a) {
+  color: #edcc7d !important;
+}
+
+html[data-theme="light"] :is(.footer-v2, footer) :is(.footer-widget p, .footer-about-widget p, .footer-newsletter-widget p, .footer-international-copy, .copyright-text p, .text-box span) {
+  color: #bbc1c3 !important;
+}
+
+html[data-theme="light"] :is(.footer-v2, footer) :is(.footer-nav-widget ul li a, .footer-widget ul li a, .copyright-social a) {
+  color: #f1efe9 !important;
+}
+
+html[data-theme="light"] :is(.footer-v2, footer) :is(.footer-nav-widget ul li a:hover, .footer-widget ul li a:hover, .copyright-social a:hover) {
+  color: #edcc7d !important;
+}
+
+html[data-theme="light"] .footer-international {
+  background: linear-gradient(135deg, #1b2226, #111719) !important;
+  border-bottom-color: #3a4347;
+}
+
+html[data-theme="light"] .footer-international-link:hover,
+html[data-theme="light"] .footer-international-link:focus-visible {
+  color: #edcc7d !important;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+html[data-theme="light"] :is(.footer-v2, footer) .theme-btn {
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] :is(.footer-v2, footer) .copyright-area,
+html[data-theme="light"] :is(.footer-v2, footer) .copyright-text,
+html[data-theme="light"] :is(.footer-v2, footer) .copyright-social {
+  background: #111719 !important;
+  color: #f1efe9 !important;
+}
+
+html[data-theme="light"] :is(.footer-v2, footer) .copyright-area {
+  border-top: 1px solid #3a4347 !important;
+}
+
+html[data-theme="light"] :is(.footer-v2, footer) .copyright-text p,
+html[data-theme="light"] :is(.footer-v2, footer) .copyright,
+html[data-theme="light"] :is(.footer-v2, footer) .copyright-text .copyright {
+  color: #bbc1c3 !important;
+}
+
+html[data-theme="light"] :is(.footer-v2, footer) .copyright-social a {
+  background: transparent !important;
+  border: 1px solid #5a6266 !important;
+  color: #edcc7d !important;
+  opacity: 1;
+}
+
+html[data-theme="light"] :is(.footer-v2, footer) .copyright-social a:hover,
+html[data-theme="light"] :is(.footer-v2, footer) .copyright-social a:focus-visible {
+  border-color: #edcc7d !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .theme-btn {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="light"] a.theme-btn:not(.whatsapp-btn) {
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] body.international-page {
+  background: #111719 !important;
+  color: #f1efe9 !important;
+}
+
+html[data-theme="light"] body.international-page :is(h1, h2, h3, p, span) {
+  color: #f1efe9 !important;
+}
+
+html[data-theme="light"] body.international-page .coming-soon-card h1 span {
+  color: #edcc7d !important;
+}
+
+html[data-theme="light"] body.international-page .international-brand,
+html[data-theme="light"] body.international-page .international-header a,
+html[data-theme="light"] body.international-page .international-footer {
+  color: #edcc7d !important;
 }

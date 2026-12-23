@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Coming Soon | Mamta International Travels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./theme.css">
+  <style>
+    :root {
+      --international-bg: #111719;
+      --international-gold: #d3ad5c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background: var(--international-bg);
+      color: #f1efe9;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .international-background {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .international-page::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(5, 10, 12, 0.72) 0%, rgba(5, 10, 12, 0.38) 48%, rgba(5, 10, 12, 0.78) 100%),
+        radial-gradient(circle at center, rgba(211, 173, 92, 0.08), transparent 55%);
+    }
+
+    .international-header,
+    .international-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px clamp(20px, 6vw, 80px);
+      border-bottom: 1px solid rgba(211, 173, 92, 0.25);
+      background: rgba(10, 15, 17, 0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    .international-brand {
+      color: #f1efe9;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .international-brand span {
+      color: var(--international-gold);
+    }
+
+    .international-header a {
+      color: var(--international-gold);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .international-main {
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    .coming-soon-card {
+      width: min(520px, 100%);
+      padding: clamp(24px, 5vw, 44px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
+      background: rgba(8, 13, 15, 0.68);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(10px);
+    }
+
+    .coming-soon-card h1 {
+      margin: 0 0 10px;
+      color: #f1efe9;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.02;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.75);
+    }
+
+    .coming-soon-card h1 span {
+      display: block;
+      color: var(--international-gold);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.75);
+    }
+
+    .coming-soon-card p {
+      margin: 0;
+      color: #ffffff;
+      font-size: clamp(14px, 1.8vw, 17px);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .international-footer {
+      border-top: 1px solid rgba(211, 173, 92, 0.25);
+      border-bottom: 0;
+      color: #bbc1c3;
+      font-size: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .international-header,
+      .international-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 20px;
+      }
+    }
+  </style>
+  <script src="./theme.js" defer></script>
+</head>
+<body class="international-page">
+  <video class="international-background" autoplay muted loop playsinline aria-hidden="true">
+    <source src="./images/international-background.mp4" type="video/mp4">
+  </video>
+  <header class="international-header">
+    <a class="international-brand" href="./">Mamta <span>International Travels</span></a>
+    <a href="./">Back to Mamta Travels</a>
+  </header>
+
+  <main class="international-main">
+    <section class="coming-soon-card" aria-labelledby="coming-soon-title">
+      <h1 id="coming-soon-title">
+        Coming Soon
+        <span>Mamta International Travels</span>
+      </h1>
+      <p>International tours and travel services are on the way.</p>
+    </section>
+  </main>
+
+  <footer class="international-footer">
+    <span>&copy; 2026 Mamta International Travels</span>
+  </footer>
+</body>
+</html>
