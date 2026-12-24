@@ -5,11 +5,11 @@
 ## Official pages
 
 - [Home](https://www.mamtatravels.com/)
-- [About Mamta Travels](https://www.mamtatravels.com/about.html)
-- [Vehicle fleet](https://www.mamtatravels.com/fleet.html)
-- [Tours and itineraries](https://www.mamtatravels.com/service.html)
-- [Agra travel guides](https://www.mamtatravels.com/blog.html)
-- [Request a booking quote](https://www.mamtatravels.com/book_now.html)
+- [About Mamta Travels](https://www.mamtatravels.com/about)
+- [Vehicle fleet](https://www.mamtatravels.com/fleet)
+- [Tours and itineraries](https://www.mamtatravels.com/service)
+- [Agra travel guides](https://www.mamtatravels.com/blog)
+- [Request a booking quote](https://www.mamtatravels.com/book_now)
 
 ## Topics
 
