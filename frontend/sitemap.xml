@@ -12,7 +12,7 @@
 
     <!-- About Us -->
     <url>
-        <loc>https://www.mamtatravels.com/About.html</loc>
+        <loc>https://www.mamtatravels.com/about.html</loc>
         <lastmod>2026-11-16</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
@@ -20,7 +20,7 @@
 
     <!-- Booking / Request a Quote -->
     <url>
-        <loc>https://www.mamtatravels.com/Book_now.html</loc>
+        <loc>https://www.mamtatravels.com/book_now.html</loc>
         <lastmod>2026-11-16</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
@@ -28,7 +28,7 @@
 
     <!-- Fleet -->
     <url>
-        <loc>https://www.mamtatravels.com/Fleet.html</loc>
+        <loc>https://www.mamtatravels.com/fleet.html</loc>
         <lastmod>2026-11-16</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -36,7 +36,7 @@
 
     <!-- Services / Itineraries -->
     <url>
-        <loc>https://www.mamtatravels.com/Service.html</loc>
+        <loc>https://www.mamtatravels.com/service.html</loc>
         <lastmod>2026-11-16</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
