@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Thoughtfully planned international journeys from Mamta International Travels. Explore flight-and-hotel packages across Asia."
+    />
+    <meta name="theme-color" content="#14201f" />
+    <title>Mamta International Travels — Journeys worth remembering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700;900&family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./packages.js" defer></script>
+    <script src="./site.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header landing-header">
+      <a class="wordmark" href="#home" aria-label="Mamta International Travels home">
+        <img class="brand-logo" src="./assets/mamta-logo.webp" alt="" />
+        <span class="wordmark-text"><span class="wordmark-brand">Mamta</span><span class="wordmark-descriptor">International Travels</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span class="sr-only">Open menu</span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a class="nav-link-pill" href="#home">Home</a>
+        <a class="nav-cta" href="#journeys">Tours</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero landing-hero" id="home" aria-label="Featured travel destinations">
+        <img class="hero-poster" id="hero-poster" src="./assets/japan/cover.jpeg" alt="" />
+        <video class="hero-video" id="hero-video" muted playsinline preload="metadata"></video>
+        <div class="hero-scrim"></div>
+        <div class="hero-copy" aria-live="polite">
+          <p class="eyebrow hero-eyebrow" id="hero-eyebrow">A different point of view · Japan</p>
+          <h1 id="hero-title">Japan, <em>in full colour.</em></h1>
+          <p class="hero-description" id="hero-description">From Kyoto's quiet lanes to the bright pulse of Tokyo, take the scenic way through Japan.</p>
+          <div class="hero-actions">
+            <button class="button button-gold" id="hero-details" type="button" data-package="japan-spring-delhi">
+              Explore this trip <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="slide-navigation" aria-label="Choose a destination">
+          <button class="hero-arrow" id="slide-previous" type="button" aria-label="Previous destination">←</button>
+          <div class="slide-dots" id="slide-dots"></div>
+          <button class="hero-arrow" id="slide-next" type="button" aria-label="Next destination">→</button>
+        </div>
+        <p class="video-status sr-only" id="video-status" aria-live="polite"></p>
+      </section>
+
+      <section class="journeys-section" id="journeys">
+        <div class="section-wrap">
+          <form class="search-panel" id="package-search">
+            <label class="search-field search-destination">
+              <span>WHERE TO?</span>
+              <select id="search-destination" aria-label="Choose a destination">
+                <option value="">Anywhere in Asia</option>
+                <option value="thailand">Thailand</option>
+                <option value="japan">Japan</option>
+                <option value="bali">Bali</option>
+                <option value="singapore">Singapore</option>
+                <option value="sri-lanka">Sri Lanka</option>
+              </select>
+            </label>
+            <label class="search-field">
+              <span>LEAVING FROM</span>
+              <select id="search-origin" aria-label="Choose a departure city">
+                <option value="">Any city</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Bengaluru">Bengaluru</option>
+              </select>
+            </label>
+            <label class="search-field">
+              <span>WHEN?</span>
+              <input id="search-date" type="month" aria-label="Choose a travel month" />
+            </label>
+            <label class="search-field search-travellers">
+              <span>TRAVELLERS</span>
+              <select id="search-travellers" aria-label="Number of travellers">
+                <option value="2">2 travellers</option>
+                <option value="1">1 traveller</option>
+                <option value="3">3 travellers</option>
+                <option value="4">4 travellers</option>
+                <option value="5">5+ travellers</option>
+              </select>
+            </label>
+            <button class="button button-dark search-submit" type="submit"><span aria-hidden="true">⌕</span> Find journeys</button>
+          </form>
+
+          <label class="keyword-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="package-keyword" type="search" placeholder="Search packages, destinations, hotels..." aria-label="Search packages, destinations, and hotels" />
+          </label>
+          <div class="filter-row">
+            <span class="filter-label">DESTINATIONS</span>
+            <div class="filter-pills" id="destination-filters">
+              <button class="filter-pill is-active" type="button" data-filter="">All journeys</button>
+              <button class="filter-pill" type="button" data-filter="thailand">Thailand</button>
+              <button class="filter-pill" type="button" data-filter="japan">Japan</button>
+              <button class="filter-pill" type="button" data-filter="bali">Bali</button>
+              <button class="filter-pill" type="button" data-filter="singapore">Singapore</button>
+              <button class="filter-pill" type="button" data-filter="sri-lanka">Sri Lanka</button>
+            </div>
+          </div>
+          <div class="results-heading">
+            <span class="eyebrow">AVAILABLE PACKAGES</span>
+            <span class="results-count" id="results-count" aria-live="polite">07 packages</span>
+          </div>
+          <div class="package-grid" id="package-grid"></div>
+          <p class="no-results" id="no-results" hidden>No journeys match those filters yet. Try another destination or ask us to plan something personal.</p>
+          <p class="price-note">Starting rates are shown for the departure city and package plan listed. Dates, availability, inclusions and final pricing are reconfirmed when you enquire.</p>
+        </div>
+      </section>
+
+      <section class="closing-banner">
+        <div class="closing-photo" aria-hidden="true"></div>
+        <div class="closing-content">
+          <p class="eyebrow">THE NEXT CHAPTER IS YOURS</p>
+          <h2>Somewhere new<br />is calling.</h2>
+          <a class="button button-gold" href="#journeys">Find your journey <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-wordmark" href="#home" aria-label="Mamta Travels home">
+        <img class="brand-logo" src="./assets/mamta-logo.webp" alt="Mamta Travels" />
+        <span class="wordmark-text"><span class="wordmark-brand">Mamta</span><span class="wordmark-descriptor">Travels</span></span>
+      </a>
+      <p>Thoughtful journeys. Personal service.</p>
+      <div class="footer-contact">
+        <a href="tel:+918979741166">+91 89797 41166</a>
+        <a href="https://wa.me/918979741166" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        <a href="mailto:mamtatravels1234@gmail.com">mamtatravels1234@gmail.com</a>
+        <span>56 MIG, Shaheed Nagar, Agra, Uttar Pradesh 282001</span>
+        <a href="https://www.instagram.com/mamtatravelsoffical/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      </div>
+      <span class="copyright">© <span id="year"></span> Mamta International Travels</span>
+    </footer>
+  </body>
+</html>
