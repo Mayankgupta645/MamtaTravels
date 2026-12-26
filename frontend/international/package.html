@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14201f" />
+    <meta name="description" content="Package details, flight, hotel and enquiry information from Mamta International Travels." />
+    <title>Trip details — Mamta International Travels</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700;900&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./packages.js" defer></script>
+    <script src="./package-details.js" defer></script>
+  </head>
+  <body class="detail-page">
+    <header class="site-header detail-page-header">
+      <a class="wordmark" href="./index.html#home" aria-label="Mamta Travels home">
+        <img class="brand-logo" src="./assets/mamta-logo.webp" alt="Mamta Travels" />
+        <span class="wordmark-text"><span class="wordmark-brand">Mamta</span><span class="wordmark-descriptor">Travels</span></span>
+      </a>
+      <a class="detail-back-link" href="./index.html#journeys"><span aria-hidden="true">←</span> All packages</a>
+    </header>
+
+    <main>
+      <div class="trip-shell">
+        <nav class="trip-breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">Home</a><span aria-hidden="true">/</span>
+          <a href="./index.html#journeys">Packages</a><span aria-hidden="true">/</span>
+          <span id="trip-breadcrumb-name">Trip details</span>
+        </nav>
+
+        <div class="package-not-found" id="package-not-found" hidden>
+          <h1>We couldn't find that package.</h1>
+          <p>Browse the current journeys and choose a package to see its complete details.</p>
+          <a class="button button-dark" href="./index.html#journeys">Browse packages</a>
+        </div>
+
+        <article class="trip-detail" id="trip-detail" hidden>
+          <section class="trip-hero">
+            <img id="trip-image" src="" alt="" />
+            <div class="trip-hero-shade"></div>
+            <div class="trip-hero-copy">
+              <p class="trip-kicker" id="trip-kicker"></p>
+              <h1 id="trip-title"></h1>
+              <p id="trip-route"></p>
+            </div>
+          </section>
+
+          <div class="trip-content-grid">
+            <div class="trip-content">
+              <section class="trip-section" id="flight-section">
+                <p class="eyebrow">01 / FLIGHTS</p>
+                <h2>Getting you there.</h2>
+                <div class="trip-info-card" id="flight-details"></div>
+              </section>
+
+              <section class="trip-section" id="hotel-section">
+                <p class="eyebrow">02 / STAYS</p>
+                <h2>A place to land.</h2>
+                <div class="trip-stays" id="hotel-details"></div>
+                <p class="trip-meals"><span aria-hidden="true">✳</span> Meal plan: <strong id="meal-plan"></strong></p>
+              </section>
+
+              <section class="trip-section" id="itinerary-section">
+                <p class="eyebrow">03 / THE JOURNEY</p>
+                <h2>Along the way.</h2>
+                <ol class="itinerary-list" id="itinerary-details"></ol>
+              </section>
+
+              <section class="trip-section">
+                <p class="eyebrow">04 / WHAT'S INCLUDED</p>
+                <h2>The details, taken care of.</h2>
+                <ul class="trip-check-list" id="included-details"></ul>
+              </section>
+
+              <section class="trip-section">
+                <p class="eyebrow">05 / PLEASE NOTE</p>
+                <h2>Before you travel.</h2>
+                <p class="trip-notes" id="package-notes"></p>
+                <h3>Not included</h3>
+                <ul class="trip-exclusion-list" id="excluded-details"></ul>
+              </section>
+
+              <section class="trip-section trip-terms">
+                <p class="eyebrow">06 / BOOKING TERMS</p>
+                <h2>Payment & cancellation.</h2>
+                <div class="terms-grid">
+                  <div><h3>Payment</h3><p id="payment-terms"></p></div>
+                  <div><h3>Cancellation</h3><p id="cancellation-terms"></p></div>
+                </div>
+                <p class="terms-footnote">Rates, flight schedules, hotel assignments and availability are subject to reconfirmation before booking.</p>
+              </section>
+            </div>
+
+            <aside class="trip-aside">
+              <div class="trip-price-card">
+                <p class="eyebrow">YOUR JOURNEY</p>
+                <h2 id="summary-title"></h2>
+                <p id="summary-route"></p>
+                <div class="price-rule"></div>
+                <span class="price-caption">Starting from</span>
+                <strong class="trip-price" id="trip-price"></strong>
+                <span class="price-per">per person · <span id="summary-departure"></span></span>
+                <a class="button button-gold" href="#enquiry">Ask about this package <span aria-hidden="true">↗</span></a>
+                <p class="price-disclaimer">Starting rate shown for the selected route. Final total depends on travel date and availability.</p>
+              </div>
+              <a class="trip-back-link" href="./index.html#journeys">← See all packages</a>
+            </aside>
+          </div>
+
+          <section class="customer-enquiry" id="enquiry">
+            <div class="customer-enquiry-copy">
+              <p class="eyebrow">LET'S PLAN YOUR TRIP</p>
+              <h2>Where should we reach you?</h2>
+              <p>Leave the traveller's contact details and Mamta Travels will follow up about this package.</p>
+              <div class="customer-contact">
+                <a href="tel:+918979741166">+91 89797 41166</a>
+                <a href="mailto:mamtatravels1234@gmail.com">mamtatravels1234@gmail.com</a>
+              </div>
+            </div>
+            <form class="customer-form" id="customer-form">
+              <label>Customer name *<input name="customerName" autocomplete="name" placeholder="Traveller's full name" required /></label>
+              <label>Customer mobile number *<input name="customerMobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number" required /></label>
+              <label>Customer email *<input name="customerEmail" type="email" autocomplete="email" placeholder="traveller@example.com" required /></label>
+              <div class="customer-form-row">
+                <label>Travellers
+                  <select name="travellers" id="customer-travellers">
+                    <option value="2">2 travellers</option>
+                    <option value="1">1 traveller</option>
+                    <option value="3">3 travellers</option>
+                    <option value="4">4 travellers</option>
+                    <option value="5">5+ travellers</option>
+                  </select>
+                </label>
+                <label>Travel month
+                  <input name="travelMonth" id="customer-month" type="month" />
+                </label>
+              </div>
+              <label>Anything else we should know?
+                <textarea name="requests" rows="3" placeholder="Preferred dates, room requests or questions"></textarea>
+              </label>
+              <p class="customer-form-status" id="customer-form-status" aria-live="polite"></p>
+              <a class="whatsapp-fallback" id="whatsapp-fallback" target="_blank" rel="noopener noreferrer" hidden>Open your enquiry in WhatsApp ↗</a>
+              <button class="button button-dark" type="submit">Send customer enquiry <span aria-hidden="true">↗</span></button>
+              <p class="privacy-note">This frontend opens a prefilled WhatsApp message for you to review and send. It does not store form details.</p>
+            </form>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer detail-footer">
+      <a class="wordmark footer-wordmark" href="./index.html#home" aria-label="Mamta Travels home">
+        <img class="brand-logo" src="./assets/mamta-logo.webp" alt="Mamta Travels" />
+        <span class="wordmark-text"><span class="wordmark-brand">Mamta</span><span class="wordmark-descriptor">Travels</span></span>
+      </a>
+      <p>Thoughtful journeys. Personal service.</p>
+      <div class="footer-contact">
+        <a href="tel:+918979741166">+91 89797 41166</a>
+        <a href="https://wa.me/918979741166" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        <a href="mailto:mamtatravels1234@gmail.com">mamtatravels1234@gmail.com</a>
+        <span>56 MIG, Shaheed Nagar, Agra, Uttar Pradesh 282001</span>
+        <a href="https://www.instagram.com/mamtatravelsoffical/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      </div>
+      <span class="copyright">© <span id="year"></span> Mamta International Travels</span>
+    </footer>
+  </body>
+</html>
