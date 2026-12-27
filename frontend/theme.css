@@ -547,6 +547,28 @@ html[data-theme="light"] a.theme-btn:not(.whatsapp-btn) {
   color: #ffffff !important;
 }
 
+html[data-theme="light"] a.theme-btn.international-nav-cta {
+  color: #775514 !important;
+  text-shadow: none;
+}
+
+html[data-theme="light"] a.theme-btn.international-nav-cta:hover,
+html[data-theme="light"] a.theme-btn.international-nav-cta:focus-visible {
+  color: #111719 !important;
+}
+
+html[data-theme] .mobile-nav-drawer a.theme-btn.international-nav-cta {
+  color: #edcc7d !important;
+  background: transparent !important;
+  text-shadow: none;
+}
+
+html[data-theme] .mobile-nav-drawer a.theme-btn.international-nav-cta:hover,
+html[data-theme] .mobile-nav-drawer a.theme-btn.international-nav-cta:focus-visible {
+  color: #111719 !important;
+  background: #edcc7d !important;
+}
+
 html[data-theme="light"] body.international-page {
   background: #111719 !important;
   color: #f1efe9 !important;

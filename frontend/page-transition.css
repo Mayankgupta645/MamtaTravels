@@ -1,0 +1,94 @@
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #111719;
+  color: #fffefa;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  clip-path: circle(0 at var(--portal-x, 50%) var(--portal-y, 50%));
+  transition: clip-path 1200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 850ms ease, visibility 0s linear 1200ms;
+}
+
+.page-transition-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.12);
+  transition: opacity 650ms ease, transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-transition-image.is-visible {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.page-transition-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(9 17 17 / 62%), rgb(9 17 17 / 24%) 50%, rgb(9 17 17 / 62%)),
+    linear-gradient(0deg, rgb(7 15 15 / 58%), rgb(7 15 15 / 12%) 55%, rgb(7 15 15 / 38%));
+}
+
+.page-transition-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  color: #fffefa;
+  opacity: 0;
+  text-align: center;
+  text-shadow: 0 2px 20px rgb(0 0 0 / 60%);
+  transform: translateY(14px) scale(0.95);
+  transition: opacity 450ms ease 180ms, transform 700ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+}
+
+.page-transition-content i {
+  color: #edcc7d;
+  font-size: 42px;
+  animation: page-transition-globe-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-transition-content span {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(22px, 4vw, 36px);
+}
+
+body.is-transitioning-page .page-transition {
+  opacity: 1;
+  visibility: visible;
+  clip-path: circle(150vmax at var(--portal-x, 50%) var(--portal-y, 50%));
+  transition-delay: 0s;
+}
+
+body.is-transitioning-page .page-transition-content {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@keyframes page-transition-globe-in {
+  from { opacity: 0; transform: scale(0.65) rotate(-35deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  .page-transition-image,
+  .page-transition-content {
+    transition: none;
+  }
+
+  .page-transition-content i {
+    animation: none;
+  }
+}
