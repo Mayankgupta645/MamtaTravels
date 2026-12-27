@@ -23,6 +23,7 @@ function packageUrl(packageId) {
   if (travellers) params.set("travellers", travellers);
   if (month) params.set("month", month);
   return `./package?${params.toString()}`;
+  return `./package.html?${params.toString()}`;
 }
 
 function updateSlide(index) {
