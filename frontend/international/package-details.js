@@ -1,4 +1,8 @@
 const searchParams = new URLSearchParams(window.location.search);
+const hashParams = new URLSearchParams(window.location.hash.slice(1));
+for (const [key, value] of hashParams) {
+  if (!searchParams.has(key)) searchParams.set(key, value);
+}
 const packageId = searchParams.get("package");
 const travelPackage = window.MAMTA_TRAVEL_DATA.packages.find((item) => item.id === packageId);
 const detailPage = document.querySelector("#trip-detail");
