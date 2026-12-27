@@ -22,7 +22,7 @@ function packageUrl(packageId) {
   const month = document.querySelector("#search-date").value;
   if (travellers) params.set("travellers", travellers);
   if (month) params.set("month", month);
-  return `./package.html?${params.toString()}`;
+  return `./package?${params.toString()}`;
 }
 
 function updateSlide(index) {

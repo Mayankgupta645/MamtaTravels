@@ -52,6 +52,7 @@ window.MAMTA_TRAVEL_DATA = {
     },
   ],
   packages: [
+
     {
       id: "thailand-krabi-delhi",
       destination: "thailand",
