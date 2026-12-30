@@ -6,8 +6,7 @@ const heroDescription = document.querySelector("#hero-description");
 const heroEyebrow = document.querySelector("#hero-eyebrow");
 const slideDots = document.querySelector("#slide-dots");
 const packageGrid = document.querySelector("#package-grid");
-const isLocalPreview = ["localhost", "127.0.0.1"].includes(window.location.hostname)
-  && new URLSearchParams(window.location.search).get("vscode-livepreview") === "true";
+const isLocalPreview = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 const previewSeatsLeft = [24, 18, 31, 15, 28, 21, 34];
 const activeFilter = { destination: "", origin: "", month: "", text: "" };
 let activeSlide = 0;
