@@ -47,12 +47,20 @@
             </div>
           </section>
 
+          <section class="trip-plan-selector" id="trip-plan-selector" hidden>
+            <p class="eyebrow">CHOOSE A TRUSTED PLAN</p>
+            <h2>Find the right fit.</h2>
+            <div class="trip-plan-options" id="trip-plan-options"></div>
+            <p class="trip-plan-note" id="trip-plan-note"></p>
+          </section>
+
           <div class="trip-content-grid">
             <div class="trip-content">
               <section class="trip-section" id="flight-section">
                 <p class="eyebrow">01 / FLIGHTS</p>
                 <h2>Getting you there.</h2>
                 <div class="trip-info-card" id="flight-details"></div>
+                <div class="trip-highlights" id="flight-highlights" hidden></div>
               </section>
 
               <section class="trip-section" id="hotel-section">
@@ -60,6 +68,14 @@
                 <h2>A place to land.</h2>
                 <div class="trip-stays" id="hotel-details"></div>
                 <p class="trip-meals"><span aria-hidden="true">✳</span> Meal plan: <strong id="meal-plan"></strong></p>
+                <div class="trip-highlights" id="hotel-highlights" hidden></div>
+              </section>
+
+              <section class="trip-section" id="sightseeing-section" hidden>
+                <p class="eyebrow">03 / SIGHTSEEING</p>
+                <h2>Out and about.</h2>
+                <ul class="trip-check-list" id="sightseeing-details"></ul>
+                <div class="trip-highlights" id="sightseeing-highlights" hidden></div>
               </section>
 
               <section class="trip-section" id="itinerary-section">
@@ -99,9 +115,9 @@
                 <h2 id="summary-title"></h2>
                 <p id="summary-route"></p>
                 <div class="price-rule"></div>
-                <span class="price-caption">Starting from</span>
+                <span class="price-caption" id="trip-price-caption">Starting from</span>
                 <strong class="trip-price" id="trip-price"></strong>
-                <span class="price-per">per person · <span id="summary-departure"></span></span>
+                <span class="price-per">per person · <span id="summary-departure"></span><span id="summary-plan"></span></span>
                 <a class="button button-gold" href="#enquiry">Ask about this package <span aria-hidden="true">↗</span></a>
                 <p class="price-disclaimer">Starting rate shown for the selected route. Final total depends on travel date and availability.</p>
               </div>
