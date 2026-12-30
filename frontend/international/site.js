@@ -6,6 +6,9 @@ const heroDescription = document.querySelector("#hero-description");
 const heroEyebrow = document.querySelector("#hero-eyebrow");
 const slideDots = document.querySelector("#slide-dots");
 const packageGrid = document.querySelector("#package-grid");
+const isLocalPreview = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+  && new URLSearchParams(window.location.search).get("vscode-livepreview") === "true";
+const previewSeatsLeft = [24, 18, 31, 15, 28, 21, 34];
 const activeFilter = { destination: "", origin: "", month: "", text: "" };
 let activeSlide = 0;
 let motionReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -60,6 +63,18 @@ function renderSlideDots() {
 
 function packageCard(item) {
   const detailsUrl = packageUrl(item.id);
+  const seatsLeft = previewSeatsLeft[packages.indexOf(item) % previewSeatsLeft.length];
+  const availabilityPreview = isLocalPreview ? `
+        <div class="seat-availability-preview" aria-label="Seat availability preview">
+          <div class="seat-availability-summary">
+            <span class="seats-left"><span class="seats-left-dot" aria-hidden="true"></span>${seatsLeft} seats left</span>
+            <span class="seats-total">50 total</span>
+          </div>
+          <div class="seats-progress" role="progressbar" aria-label="Seats left" aria-valuemin="0" aria-valuemax="50" aria-valuenow="${seatsLeft}">
+            <span style="width:${seatsLeft * 2}%"></span>
+          </div>
+        </div>
+  ` : "";
   return `
     <article class="package-card">
       <a class="card-photo-wrap" href="${detailsUrl}" aria-label="View ${item.title}">
@@ -76,8 +91,9 @@ function packageCard(item) {
           <span><b class="fact-icon" aria-hidden="true">⌂</b>${item.hotels.length} included stays</span>
         </div>
         <p class="card-hotel">Stay highlights: <strong>${item.hotels.map((stay) => stay[1].split(" · ")[0]).join(" & ")}</strong></p>
+        ${availabilityPreview}
         <div class="card-price-row">
-          <div><span class="price-caption">Starting from</span><span class="card-price">${item.priceLabel}</span><span class="price-per">per person · ${item.departure}</span></div>
+          <div><span class="price-caption">Starting from</span><span class="card-price">${item.startingPriceLabel || item.priceLabel}</span><span class="price-per">per person · ${item.departure}</span></div>
           <a class="small-button primary" href="${detailsUrl}">View package <span aria-hidden="true">↗</span></a>
         </div>
       </div>
